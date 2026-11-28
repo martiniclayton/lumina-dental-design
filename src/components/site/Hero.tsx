@@ -1,5 +1,7 @@
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import heroImg from "@/assets/hero.jpg";
+import heroVideo from "@/assets/hero-video.mp4.asset.json";
+import heroPoster from "@/assets/hero-poster.jpg.asset.json";
 
 const tags = [
   "18+ anos de experiência",
@@ -8,15 +10,51 @@ const tags = [
 ];
 
 export function Hero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playVideo, setPlayVideo] = useState(true);
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => setPlayVideo(!reduce.matches);
+    apply();
+    reduce.addEventListener("change", apply);
+    return () => reduce.removeEventListener("change", apply);
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (playVideo) {
+      void video.play().catch(() => setPlayVideo(false));
+    } else {
+      video.pause();
+    }
+  }, [playVideo]);
+
   return (
     <section id="inicio" className="relative min-h-[100svh] overflow-hidden">
       <img
-        src={heroImg}
-        alt="Recepção de clínica odontológica premium com luz natural e detalhes em lilás"
-        width={1920}
-        height={1280}
+        src={heroPoster.url}
+        alt="Paciente sorrindo em ambiente de clínica odontológica premium com luz natural"
+        width={1280}
+        height={720}
         className="absolute inset-0 size-full object-cover"
       />
+      {playVideo && (
+        <video
+          ref={videoRef}
+          src={heroVideo.url}
+          poster={heroPoster.url}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden
+          tabIndex={-1}
+          className="absolute inset-0 size-full object-cover"
+        />
+      )}
       <div className="absolute inset-0 bg-ink/15" />
       <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-ink/15" />
 
