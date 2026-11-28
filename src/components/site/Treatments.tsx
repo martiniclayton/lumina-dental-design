@@ -20,6 +20,7 @@ const treatments = [
   {
     n: "03",
     name: "Dentística",
+    href: "/dentistica",
     text: "Transforme seu sorriso com tratamentos estéticos minimamente invasivos, planejados para resultados naturais e harmoniosos que valorizam quem você é.",
   },
   {
