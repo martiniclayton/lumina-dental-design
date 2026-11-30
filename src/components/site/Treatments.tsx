@@ -26,6 +26,7 @@ const treatments = [
   {
     n: "04",
     name: "Periodontia",
+    href: "/periodontia",
     text: "A saúde do seu sorriso começa nas gengivas. Cuidamos das estruturas de suporte dos seus dentes para mantê-los saudáveis e estáveis.",
   },
   {

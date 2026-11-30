@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DentisticaRouteImport } from './routes/dentistica'
 import { Route as HarmonizacaoFacialRouteImport } from './routes/harmonizacao-facial'
 import { Route as OrtodontiaRouteImport } from './routes/ortodontia'
+import { Route as PeriodontiaRouteImport } from './routes/periodontia'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,25 @@ const OrtodontiaRoute = OrtodontiaRouteImport.update({
   path: '/ortodontia',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PeriodontiaRoute = PeriodontiaRouteImport.update({
+  id: '/periodontia',
+  path: '/periodontia',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dentistica': typeof DentisticaRoute
   '/harmonizacao-facial': typeof HarmonizacaoFacialRoute
   '/ortodontia': typeof OrtodontiaRoute
+  '/periodontia': typeof PeriodontiaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dentistica': typeof DentisticaRoute
   '/harmonizacao-facial': typeof HarmonizacaoFacialRoute
   '/ortodontia': typeof OrtodontiaRoute
+  '/periodontia': typeof PeriodontiaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,30 @@ export interface FileRoutesById {
   '/dentistica': typeof DentisticaRoute
   '/harmonizacao-facial': typeof HarmonizacaoFacialRoute
   '/ortodontia': typeof OrtodontiaRoute
+  '/periodontia': typeof PeriodontiaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dentistica' | '/harmonizacao-facial' | '/ortodontia'
+  fullPaths:
+    | '/'
+    | '/dentistica'
+    | '/harmonizacao-facial'
+    | '/ortodontia'
+    | '/periodontia'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dentistica' | '/harmonizacao-facial' | '/ortodontia'
-  id: '__root__' | '/' | '/dentistica' | '/harmonizacao-facial' | '/ortodontia'
+  to:
+    | '/'
+    | '/dentistica'
+    | '/harmonizacao-facial'
+    | '/ortodontia'
+    | '/periodontia'
+  id:
+    | '__root__'
+    | '/'
+    | '/dentistica'
+    | '/harmonizacao-facial'
+    | '/ortodontia'
+    | '/periodontia'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +92,7 @@ export interface RootRouteChildren {
   DentisticaRoute: typeof DentisticaRoute
   HarmonizacaoFacialRoute: typeof HarmonizacaoFacialRoute
   OrtodontiaRoute: typeof OrtodontiaRoute
+  PeriodontiaRoute: typeof PeriodontiaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +125,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrtodontiaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/periodontia': {
+      id: '/periodontia'
+      path: '/periodontia'
+      fullPath: '/periodontia'
+      preLoaderRoute: typeof PeriodontiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +140,7 @@ const rootRouteChildren: RootRouteChildren = {
   DentisticaRoute: DentisticaRoute,
   HarmonizacaoFacialRoute: HarmonizacaoFacialRoute,
   OrtodontiaRoute: OrtodontiaRoute,
+  PeriodontiaRoute: PeriodontiaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
