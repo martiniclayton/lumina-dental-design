@@ -20,7 +20,7 @@ const items = [
 
 export function Special() {
   return (
-    <section className="bg-background py-28 md:py-36">
+    <section className="bg-background py-28 pb-0 md:pb-0 md:py-36">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="grid gap-8 md:grid-cols-12">
           <Reveal className="md:col-span-6">
