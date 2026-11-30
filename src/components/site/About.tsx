@@ -11,7 +11,7 @@ const benefits = [
 
 export function About() {
   return (
-    <section id="clinica" className="bg-offwhite py-28 md:py-36">
+    <section id="clinica" className="bg-offwhite py-28 pb-0 md:pb-0 md:py-36">
       <div className="mx-auto grid max-w-[1400px] gap-14 px-6 md:grid-cols-12 md:gap-20 md:px-10">
         <Reveal className="md:col-span-6">
           <div className="relative overflow-hidden">

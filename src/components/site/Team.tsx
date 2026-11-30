@@ -20,7 +20,7 @@ const team = [
 
 export function Team() {
   return (
-    <section id="profissionais" className="bg-background py-28 md:py-36">
+    <section id="profissionais" className="bg-background py-28 md:py-36 pb-0 md:pb-0">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <Reveal className="max-w-2xl">
           <p className="eyebrow text-lilac">Profissionais</p>

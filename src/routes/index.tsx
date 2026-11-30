@@ -39,8 +39,8 @@ function Index() {
       <Navbar />
       <main>
         <Hero />
-        <Special />
         <About />
+        <Special />
         <Team />
         <Treatments />
         <Testimonials />
