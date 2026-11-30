@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import heroVideo from "@/assets/hero-video.mp4.asset.json";
-import heroPoster from "@/assets/hero-poster.jpg.asset.json";
+
+const heroVideoUrl = "/hero-video.mp4";
+const heroPosterUrl = "/hero-poster.jpg";
 
 const tags = [
   "18+ anos de experiência",
@@ -34,7 +35,7 @@ export function Hero() {
   return (
     <section id="inicio" className="relative min-h-[100svh] overflow-hidden">
       <img
-        src={heroPoster.url}
+        src={heroPosterUrl}
         alt="Paciente sorrindo em ambiente de clínica odontológica premium com luz natural"
         width={1280}
         height={720}
@@ -43,8 +44,8 @@ export function Hero() {
       {playVideo && (
         <video
           ref={videoRef}
-          src={heroVideo.url}
-          poster={heroPoster.url}
+          src={heroVideoUrl}
+          poster={heroPosterUrl}
           autoPlay
           muted
           loop

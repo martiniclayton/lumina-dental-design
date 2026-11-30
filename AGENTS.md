@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Serve the homepage Hero video and poster from root-relative files in `public/`, not Lovable asset pointers, so external deployments include and serve the media without Lovable's internal asset route.
