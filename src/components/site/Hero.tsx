@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 
 const heroVideoUrl = "/hero-video.mp4";
-const heroPosterUrl = "/hero-poster.jpg";
+const heroPosterUrl = "/hero-poster.jpg?v=2";
 
 const tags = [
   "18+ anos de experiência",
@@ -33,13 +33,13 @@ export function Hero() {
   }, [playVideo]);
 
   return (
-    <section id="inicio" className="relative min-h-[100svh] overflow-hidden">
+    <section id="inicio" className="relative min-h-[100svh] overflow-hidden bg-offwhite">
       <img
         src={heroPosterUrl}
-        alt="Paciente sorrindo em ambiente de clínica odontológica premium com luz natural"
+        alt="Sorriso natural com dentes brancos em fundo claro"
         width={1280}
         height={720}
-        className="absolute inset-0 size-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover"
       />
       {playVideo && (
         <video
@@ -53,7 +53,7 @@ export function Hero() {
           preload="auto"
           aria-hidden
           tabIndex={-1}
-          className="absolute inset-0 size-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover"
         />
       )}
       <div className="absolute inset-0 bg-ink/15" />
