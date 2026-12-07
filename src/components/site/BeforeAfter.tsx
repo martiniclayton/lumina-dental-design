@@ -8,11 +8,15 @@ export function BeforeAfter({
   alt,
   caseLabel,
   caption,
+  aspectClass = "aspect-[16/10]",
+  labelsClassName = "",
 }: {
   image: string;
   alt: string;
   caseLabel?: string;
   caption?: string;
+  aspectClass?: string;
+  labelsClassName?: string;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState(50);
@@ -86,7 +90,7 @@ export function BeforeAfter({
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}
         onKeyDown={onKeyDown}
-        className="relative aspect-[16/10] cursor-ew-resize touch-pan-y overflow-hidden select-none"
+        className={`relative ${aspectClass} cursor-ew-resize touch-pan-y overflow-hidden select-none`}
         style={{ touchAction: "pan-y" }}
       >
         <img
@@ -125,9 +129,13 @@ export function BeforeAfter({
           </span>
         </div>
       </div>
-      {caseLabel ? <p className="eyebrow mt-6 text-lilac">{caseLabel}</p> : null}
-      {caption ? (
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{caption}</p>
+      {caseLabel || caption ? (
+        <div className={labelsClassName}>
+          {caseLabel ? <p className="eyebrow mt-6 text-lilac">{caseLabel}</p> : null}
+          {caption ? (
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{caption}</p>
+          ) : null}
+        </div>
       ) : null}
     </div>
   );

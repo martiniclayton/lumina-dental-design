@@ -2,7 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
 import { Treatments } from "@/components/site/Treatments";
+import { TreatmentPanels } from "@/components/site/TreatmentPanels";
 import { HowItWorks } from "@/components/site/HowItWorks";
+import harmonizacaoImg from "@/assets/harmonizacao-hero.jpg";
+import ortodontiaImg from "@/assets/ortodontia-hero.jpg";
 import { About } from "@/components/site/About";
 import { Team } from "@/components/site/Team";
 import { BeforeAfter } from "@/components/site/BeforeAfter";
@@ -43,6 +46,7 @@ function Index() {
       <main>
         <Hero />
         <Treatments />
+        <TreatmentPanels />
         <HowItWorks />
         <About />
         <Team />
@@ -58,13 +62,39 @@ function Index() {
                 é construído na avaliação.
               </p>
             </Reveal>
-            <Reveal className="mt-16" delay={100}>
-              <BeforeAfter
-                image="/hero-poster.jpg?v=2"
-                alt="Sorriso natural com dentes brancos em fundo claro"
-                caption="Simulação visual com foto ilustrativa — os casos reais da clínica entram aqui após autorização."
-              />
-            </Reveal>
+          </div>
+          <div className="mx-auto mt-16 max-w-[1400px] md:px-10">
+            <div className="grid gap-12 lg:grid-cols-3 lg:gap-8">
+              <Reveal>
+                <BeforeAfter
+                  image="/hero-poster.jpg?v=2"
+                  alt="Sorriso natural com dentes brancos em fundo claro"
+                  caption="Simulação visual com foto ilustrativa — os casos reais da clínica entram aqui após autorização."
+                  aspectClass="aspect-[4/5] md:aspect-[16/10]"
+                  labelsClassName="px-6 md:px-0"
+                />
+              </Reveal>
+              <Reveal delay={100}>
+                <BeforeAfter
+                  image={harmonizacaoImg}
+                  alt="Rosto feminino de perfil com os olhos fechados em luz suave"
+                  caseLabel="Preenchimento labial · Toxina botulínica · Rinomodelação"
+                  caption="Simulação visual com foto ilustrativa — os casos reais da clínica entram aqui após autorização."
+                  aspectClass="aspect-[4/5] md:aspect-[16/10]"
+                  labelsClassName="px-6 md:px-0"
+                />
+              </Reveal>
+              <Reveal delay={200}>
+                <BeforeAfter
+                  image={ortodontiaImg}
+                  alt="Mulher sorrindo na cadeira do dentista"
+                  caseLabel="A transformação da Raquel"
+                  caption="Simulação visual com foto ilustrativa — as fotos reais do caso da Raquel entram aqui após autorização da clínica."
+                  aspectClass="aspect-[4/5] md:aspect-[16/10]"
+                  labelsClassName="px-6 md:px-0"
+                />
+              </Reveal>
+            </div>
           </div>
         </section>
         <Testimonials />
