@@ -1,10 +1,13 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Check, Star } from "lucide-react";
 import heroImg from "@/assets/harmonizacao-hero.jpg";
 import proImg from "@/assets/pro-2.jpg";
-import detailImg from "@/assets/detail.jpg";
 import { Reveal } from "@/components/site/Reveal";
 import { Footer } from "@/components/site/Footer";
+import { SectionShell } from "@/components/site/SectionShell";
+import { TreatmentPageHeader } from "@/components/site/TreatmentPageHeader";
+import { TreatmentFinalCta } from "@/components/site/TreatmentFinalCta";
+import { BeforeAfter } from "@/components/site/BeforeAfter";
 import {
   Accordion,
   AccordionContent,
@@ -61,13 +64,34 @@ const steps = [
 ];
 
 const complaints = [
-  "Rugas de expressão",
-  "Assimetrias",
-  "Perda de volume",
-  "Lábios",
-  "Contorno facial",
-  "Flacidez",
-  "Envelhecimento",
+  {
+    name: "Rugas de expressão",
+    text: "Marcas que aparecem com o tempo e os movimentos naturais do rosto.",
+  },
+  {
+    name: "Assimetrias",
+    text: "Pequenas diferenças entre os lados do rosto que podem ser equilibradas.",
+  },
+  {
+    name: "Perda de volume",
+    text: "Áreas que perderam preenchimento natural ao longo dos anos.",
+  },
+  {
+    name: "Lábios",
+    text: "Contorno e volume labial, sempre com equilíbrio e naturalidade.",
+  },
+  {
+    name: "Contorno facial",
+    text: "Definição do formato do rosto, respeitando suas proporções.",
+  },
+  {
+    name: "Flacidez",
+    text: "Perda de firmeza da pele, tratada com sustentação e estímulo de colágeno.",
+  },
+  {
+    name: "Envelhecimento",
+    text: "Sinais do tempo suavizados de forma gradual, sem perder a naturalidade.",
+  },
 ];
 
 const solutions = [
@@ -110,60 +134,64 @@ const solutions = [
 ];
 
 const journey = [
-  "Conhecemos você",
-  "Entendemos suas expectativas",
-  "Realizamos uma avaliação completa",
-  "Planejamos o tratamento",
-  "Executamos apenas aquilo que realmente faz sentido para você",
-];
-
-const benefits = [
-  "Aparência mais descansada",
-  "Expressão mais leve",
-  "Valorização da beleza natural",
-  "Prevenção do envelhecimento",
-  "Equilíbrio facial",
-  "Mais autoestima",
-  "Mais confiança",
-  "Resultados discretos",
+  {
+    title: "Conhecemos você.",
+    text: "Antes de falar de procedimentos, ouvimos sua história, suas dúvidas e o que te fez chegar até aqui.",
+  },
+  {
+    title: "Entendemos suas expectativas.",
+    text: "Conversamos sobre o que você espera enxergar no espelho — e alinhamos isso com o que é possível, com segurança.",
+  },
+  {
+    title: "Realizamos uma avaliação completa.",
+    text: "Analisamos sua anatomia facial com atenção técnica, respeitando suas proporções e características únicas.",
+  },
+  {
+    title: "Planejamos o tratamento.",
+    text: "Montamos um plano individualizado, com prazos, valores e resultados esperados — sem pacotes prontos.",
+  },
+  {
+    title: "Executamos apenas aquilo que realmente faz sentido para você.",
+    text: "Nada além do necessário. Cada etapa é feita com cuidado, técnica e respeito ao seu tempo.",
+  },
 ];
 
 const faq = [
   {
     q: "Vou ficar com o rosto artificial?",
-    a: "Não. Todo o planejamento é feito para preservar seus traços. O objetivo é realçar e equilibrar, nunca transformar — se um procedimento não respeitar a sua naturalidade, ele simplesmente não é indicado.",
+    a: "Não, quando bem indicada. Nosso objetivo é sempre a naturalidade: trabalhamos com quantidades adequadas ao seu rosto, respeitando seus traços únicos. O resultado deve te fazer bem — não chamar atenção por ser exagerado.",
   },
   {
     q: "A toxina botulínica deixa a expressão travada?",
-    a: "Não, quando bem aplicada. Trabalhamos com doses individualizadas para suavizar as linhas de expressão mantendo os movimentos naturais do seu rosto.",
+    a: "Não. Quando aplicado com técnica, o Botox suaviza linhas de expressão sem travar movimentos naturais do rosto. Você continua se expressando normalmente — só sem as marcas de tensão.",
   },
   {
     q: "Quanto tempo dura o resultado?",
-    a: "Depende do procedimento e do seu organismo. Em média, a toxina botulínica dura de 4 a 6 meses, preenchimentos de 9 a 18 meses e bioestimuladores podem ter efeito ainda mais prolongado.",
+    a: "Varia por tratamento: a toxina botulínica dura em média de 4 a 6 meses, preenchimentos entre 8 e 18 meses, e bioestimuladores podem durar até 2 anos. Definimos isso com você na avaliação.",
   },
   {
     q: "Dói?",
-    a: "O desconforto é mínimo. Utilizamos anestésicos tópicos e técnicas cuidadosas para garantir conforto durante todo o atendimento.",
+    a: "A maioria dos procedimentos causa pouco desconforto. Usamos anestesia tópica ou local quando indicado, para garantir conforto durante toda a sessão.",
   },
   {
     q: "Existe uma idade ideal para começar?",
-    a: "Não existe idade certa — existe indicação certa. Alguns pacientes buscam prevenção mais cedo, outros correção de sinais já presentes. A avaliação individual define o momento ideal.",
+    a: "Não existe uma idade fixa. Alguns tratamentos são preventivos e podem começar ainda jovem; outros são mais indicados a partir dos primeiros sinais de envelhecimento. Isso é avaliado caso a caso.",
   },
   {
     q: "Posso fazer apenas a toxina botulínica?",
-    a: "Sim. O plano é sempre individual: se apenas um procedimento atende à sua necessidade, é exatamente isso que será indicado.",
+    a: "Sim. Você não precisa combinar tratamentos. Indicamos apenas o que faz sentido para o seu objetivo — mesmo que seja um único procedimento.",
   },
   {
     q: "Como sei qual tratamento é o certo para mim?",
-    a: "Na avaliação. Escutamos suas expectativas, analisamos sua anatomia facial e apresentamos apenas o que faz sentido para o seu rosto — com clareza sobre o que esperar.",
+    a: "É exatamente para isso que existe a avaliação. Analisamos sua face, ouvimos suas expectativas e explicamos as opções com transparência, sem indicações desnecessárias.",
   },
   {
     q: "Em quanto tempo vejo o resultado?",
-    a: "Preenchimentos e rinomodelação mostram resultado imediato; a toxina botulínica se revela entre 3 e 15 dias; bioestimuladores e fios evoluem de forma progressiva ao longo das semanas.",
+    a: "Depende do procedimento: o Botox costuma mostrar efeito em 7 a 15 dias, o preenchimento tem resultado imediato, e bioestimuladores e fios têm resultado progressivo ao longo de semanas.",
   },
   {
     q: "Como é a recuperação?",
-    a: "Na maioria dos casos você retoma a rotina no mesmo dia. Pequenos inchaços ou hematomas podem ocorrer e regridem rapidamente, seguindo as orientações pós-procedimento.",
+    a: "Na maioria dos casos, não há tempo de recuperação significativo. Pequenas vermelhidões ou inchaços leves podem ocorrer e geralmente desaparecem em poucos dias.",
   },
 ];
 
@@ -171,93 +199,54 @@ const testimonials = [
   {
     name: "Carla Coutinho",
     initials: "CC",
-    text: "Resultado muito natural e um atendimento atencioso do começo ao fim. Me senti segura em cada etapa.",
+    text: "Fiz alguns procedimentos como botox, lábios, rinomodelação e bioestimulador. Fiz com o Dr. Ygor, um excelente profissional, estava com medo e várias dúvidas de como iria ficar, se iria doer. Recebi todo o apoio, tiraram todas as minhas dúvidas, foram muito pacientes comigo e fui muito bem recebida na clínica. Super indico quem tem vontade de fazer procedimentos estéticos vá lá, bata um papo com a equipe, que vão te ajudar de uma maneira incrível.",
   },
   {
     name: "Sara de Freitas Silva",
     initials: "SF",
-    text: "Explicaram tudo com muita clareza e indicaram somente o que eu realmente precisava. Amei o resultado.",
+    text: "Minha experiência na NC Odontologia foi excelente do início ao fim. A clínica é moderna, muito organizada e transmite confiança desde a chegada. Fiz preenchimento labial e o resultado ficou exatamente como eu queria: lábios definidos, naturais e sem exagero. O Dr. Ygor foi muito cuidadoso, atencioso e explicou todo o procedimento, o que me deixou muito tranquila. Recomendo a clínica com toda a confiança!",
   },
   {
     name: "Erika Fagundes",
     initials: "EF",
-    text: "Profissionalismo e cuidado impecáveis. Minha expressão ficou mais leve, sem parecer artificial.",
+    text: "Tinha muito receio de fazer a rinomodelação, mas me senti acolhida e segura desde a primeira consulta. O Dr. Ygor explicou cada etapa com atenção e o resultado ficou natural e harmonioso, exatamente como eu queria. Voltarei e indicarei a NC Odontologia!",
   },
   {
     name: "Raquel De Freitas Silva",
     initials: "RF",
-    text: "Ambiente acolhedor e um planejamento muito bem feito. Saí confiante e muito satisfeita.",
+    text: "Adorei fazer meu tratamento! Todos sempre muito atenciosos comigo e me senti segura durante todo o processo. Fiz ortodontia e harmonização facial, e fiquei muito feliz com os resultados. Tudo ficou muito natural, exatamente como eu esperava.",
   },
 ];
 
-const differentials = [
-  "18 anos de experiência clínica",
-  "Mais de 20 mil pacientes atendidos",
-  "Avaliação individual obrigatória",
-  "Planejamento personalizado para cada rosto",
-  "Domínio da anatomia orofacial",
-  "Produtos e materiais de alta qualidade",
-  "Protocolos rigorosos de segurança",
-  "Acompanhamento contínuo do resultado",
+const professionalBullets = [
+  "Formação e atualização constante em harmonização orofacial",
+  "Planejamento individualizado para cada paciente",
+  "Resultados naturais, sem padronização",
+  "Atendimento humanizado, do início ao acompanhamento",
 ];
 
 function HarmonizacaoFacial() {
   return (
     <div className="min-h-screen bg-background">
-      <PageHeader />
+      <TreatmentPageHeader />
       <main>
         <HeroSection />
-        <Philosophy />
         <Planning />
         <Complaints />
         <Solutions />
         <Journey />
-        <Naturalness />
         <Results />
         <Faq />
         <Testimonials />
         <Professional />
-        <FinalCta />
+        <TreatmentFinalCta
+          title="Vamos conversar sobre o seu rosto?"
+          text="Agende uma avaliação. Vamos entender suas expectativas e indicar somente aquilo que realmente faz sentido para você."
+          ctaLabel="Agendar minha avaliação"
+        />
       </main>
       <Footer />
     </div>
-  );
-}
-
-function PageHeader() {
-  return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-2xl">
-      <div className="mx-auto flex h-20 max-w-[1400px] items-center justify-between px-6 md:px-10">
-        <Link to="/" className="flex items-baseline gap-2 text-ink">
-          <span className="font-display text-[1.35rem] font-medium leading-none tracking-[-0.01em]">
-            NC
-          </span>
-          <span className="eyebrow hidden text-[0.55rem] text-lilac sm:block">Odontologia</span>
-        </Link>
-        <a
-          href="#agendar"
-          className="rounded-lg border border-lilac/40 bg-lilac-wash px-5 py-2.5 text-[0.8rem] tracking-[0.01em] text-accent-foreground transition-all duration-400 hover:bg-lilac hover:text-primary-foreground"
-        >
-          Agendar consulta
-        </a>
-      </div>
-    </header>
-  );
-}
-
-function SectionShell({
-  children,
-  className = "bg-background",
-  id,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  id?: string;
-}) {
-  return (
-    <section id={id} className={`${className} py-24 md:py-32`}>
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">{children}</div>
-    </section>
   );
 }
 
@@ -266,7 +255,7 @@ function HeroSection() {
     <section className="border-b border-border bg-offwhite">
       <div className="mx-auto grid max-w-[1400px] gap-14 px-6 pt-20 pb-24 md:grid-cols-12 md:items-center md:px-10 md:pt-24 md:pb-28">
         <div className="md:col-span-6">
-          <p className="eyebrow text-lilac">Harmonização Facial · NC Odontologia</p>
+          <p className="eyebrow text-gold">Harmonização Facial · NC Odontologia</p>
           <h1 className="mt-7 max-w-[22ch] text-[2rem] font-medium leading-[1.15] tracking-[-0.03em] text-ink sm:text-[2.4rem] md:text-[2.9rem]">
             Sua beleza continua sendo sua. Apenas mais leve, equilibrada e natural.
           </h1>
@@ -305,7 +294,7 @@ function HeroSection() {
               height={1280}
               className="aspect-[4/5] w-full object-cover md:aspect-[4/5]"
             />
-            <div aria-hidden className="absolute inset-0 bg-lilac/5" />
+            <div aria-hidden className="absolute inset-0 bg-gold/5" />
           </div>
         </div>
       </div>
@@ -313,36 +302,11 @@ function HeroSection() {
   );
 }
 
-function Philosophy() {
-  return (
-    <SectionShell>
-      <div className="grid gap-10 md:grid-cols-12">
-        <Reveal className="md:col-span-5">
-          <p className="eyebrow text-lilac">Nossa filosofia</p>
-          <h2 className="mt-6 max-w-[20ch] text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
-            Naturalidade sempre será nossa prioridade.
-          </h2>
-        </Reveal>
-        <Reveal className="md:col-span-6 md:col-start-7" delay={80}>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            A melhor harmonização é a que ninguém percebe. Cuidamos para preservar seus traços e a
-            sua identidade, com resultados naturais e harmônicos.
-          </p>
-          <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-            Nosso objetivo nunca é transformar. É realçar. É suavizar. É devolver equilíbrio. É fazer
-            com que você continue sendo você. Apenas na sua melhor versão.
-          </p>
-        </Reveal>
-      </div>
-    </SectionShell>
-  );
-}
-
 function Planning() {
   return (
     <SectionShell className="bg-offwhite">
       <Reveal className="max-w-2xl">
-        <p className="eyebrow text-lilac">Planejamento individual</p>
+        <p className="eyebrow text-gold">Planejamento individual</p>
         <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
           Nenhum procedimento sem avaliação individual
         </h2>
@@ -357,7 +321,7 @@ function Planning() {
           <Reveal
             key={s.n}
             delay={i * 80}
-            className="group bg-background p-8 transition-colors duration-500 hover:bg-lilac-wash md:p-10"
+            className="group bg-background p-8 transition-colors duration-500 hover:bg-gold-wash md:p-10"
           >
             <span className="eyebrow text-muted-foreground">{s.n}</span>
             <h3 className="mt-12 text-[1.15rem] font-medium tracking-tight">{s.title}</h3>
@@ -367,7 +331,7 @@ function Planning() {
       </div>
 
       <Reveal className="mt-12" delay={120}>
-        <p className="max-w-3xl border-l border-lilac pl-6 text-sm leading-relaxed text-muted-foreground">
+        <p className="max-w-3xl border-l border-gold pl-6 text-sm leading-relaxed text-muted-foreground">
           Por isso, na NC Odontologia, cada plano de harmonização é individual — nunca dois rostos
           recebem o mesmo tratamento.
         </p>
@@ -381,7 +345,7 @@ function Complaints() {
     <SectionShell>
       <div className="grid gap-8 md:grid-cols-12 md:items-end">
         <Reveal className="md:col-span-6">
-          <p className="eyebrow text-lilac">O que tratamos</p>
+          <p className="eyebrow text-gold">O que tratamos</p>
           <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
             O que podemos tratar?
           </h2>
@@ -397,12 +361,12 @@ function Complaints() {
       <div className="mt-16 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
         {complaints.map((c, i) => (
           <Reveal
-            key={c}
+            key={c.name}
             delay={i * 60}
-            className="group flex items-center justify-between gap-4 bg-background px-8 py-10 transition-colors duration-500 hover:bg-lilac-wash"
+            className="group bg-background p-8 transition-colors duration-500 hover:bg-gold-wash md:p-10"
           >
-            <h3 className="text-[1.05rem] font-medium tracking-tight">{c}</h3>
-            <span aria-hidden className="h-px w-6 bg-lilac-soft transition-all duration-500 group-hover:w-10" />
+            <h3 className="text-[1.05rem] font-medium tracking-tight">{c.name}</h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{c.text}</p>
           </Reveal>
         ))}
         <div className="hidden bg-offwhite lg:block" />
@@ -416,7 +380,7 @@ function Solutions() {
     <SectionShell className="bg-offwhite">
       <div className="grid gap-8 md:grid-cols-12 md:items-end">
         <Reveal className="md:col-span-6">
-          <p className="eyebrow text-lilac">Nossas soluções</p>
+          <p className="eyebrow text-gold">Nossas soluções</p>
           <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
             Cada solução, pensada para o seu rosto
           </h2>
@@ -434,11 +398,11 @@ function Solutions() {
           <Reveal
             key={s.n}
             delay={i * 70}
-            className="group bg-background p-8 transition-colors duration-500 hover:bg-lilac-wash md:p-10"
+            className="group bg-background p-8 transition-colors duration-500 hover:bg-gold-wash md:p-10"
           >
             <div className="flex items-start justify-between gap-4">
               <span className="eyebrow text-muted-foreground">{s.n}</span>
-              <span className="eyebrow rounded-lg border border-lilac/30 px-3 py-1 text-[0.55rem] text-accent-foreground">
+              <span className="eyebrow rounded-lg border border-gold/30 px-3 py-1 text-[0.55rem] text-accent-foreground">
                 {s.tag}
               </span>
             </div>
@@ -467,7 +431,7 @@ function Journey() {
   return (
     <SectionShell>
       <Reveal className="max-w-2xl">
-        <p className="eyebrow text-lilac">Como funciona</p>
+        <p className="eyebrow text-gold">Como funciona</p>
         <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
           Uma jornada tranquila, do primeiro contato ao resultado
         </h2>
@@ -476,15 +440,20 @@ function Journey() {
       <ol className="mt-16 border-t border-border">
         {journey.map((j, i) => (
           <Reveal
-            key={j}
+            key={j.title}
             as="li"
             delay={i * 70}
             className="group grid items-baseline gap-4 border-b border-border py-8 md:grid-cols-12 md:py-10"
           >
-            <span className="font-display text-[1.6rem] font-medium leading-none text-lilac-soft transition-colors duration-500 group-hover:text-lilac md:col-span-2">
+            <span className="font-display text-[1.6rem] font-medium leading-none text-gold-soft transition-colors duration-500 group-hover:text-gold md:col-span-2">
               0{i + 1}
             </span>
-            <p className="text-[1.05rem] font-medium tracking-tight text-ink md:col-span-10">{j}</p>
+            <div className="md:col-span-10">
+              <p className="text-[1.05rem] font-medium tracking-tight text-ink">{j.title}</p>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                {j.text}
+              </p>
+            </div>
           </Reveal>
         ))}
       </ol>
@@ -492,73 +461,49 @@ function Journey() {
   );
 }
 
-function Naturalness() {
-  return (
-    <SectionShell className="bg-offwhite">
-      <div className="grid gap-10 md:grid-cols-12">
-        <Reveal className="md:col-span-6">
-          <p className="eyebrow text-lilac">Naturalidade em primeiro lugar</p>
-          <h2 className="mt-6 max-w-[24ch] text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
-            Mais do que um procedimento: uma nova forma de se sentir
-          </h2>
-          <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            Dentistas especializados em harmonização facial têm formação profunda em anatomia
-            orofacial — o que garante mais segurança, precisão e resultados que respeitam sua
-            individualidade.
-          </p>
-        </Reveal>
-
-        <Reveal className="md:col-span-6" delay={80}>
-          <ul className="grid gap-px bg-border sm:grid-cols-2">
-            {benefits.map((b) => (
-              <li
-                key={b}
-                className="flex items-center gap-3 bg-background px-6 py-5 text-sm text-ink"
-              >
-                <Check className="size-3.5 shrink-0 text-lilac" strokeWidth={1.6} />
-                {b}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </div>
-
-      <Reveal className="mt-12" delay={120}>
-        <p className="max-w-3xl border-l border-lilac pl-6 text-sm leading-relaxed text-muted-foreground">
-          O dentista é o profissional mais habilitado para realizar harmonização facial — com
-          domínio total da anatomia da face e dos tecidos ao redor da boca.
-        </p>
-      </Reveal>
-    </SectionShell>
-  );
-}
-
 function Results() {
   return (
-    <SectionShell>
+    <SectionShell className="bg-offwhite">
       <div className="grid gap-10 md:grid-cols-12 md:items-center">
         <Reveal className="md:col-span-5">
-          <p className="eyebrow text-lilac">Resultados</p>
+          <p className="eyebrow text-gold">Naturalidade</p>
           <h2 className="mt-6 max-w-[22ch] text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
             Resultados que respeitam a sua identidade.
           </h2>
           <p className="mt-6 max-w-lg text-sm leading-relaxed text-muted-foreground">
             Um bom tratamento não deve transformar o paciente em outra pessoa. Deve valorizar suas
             características, corrigir aquilo que incomoda e manter o sorriso com aparência natural.
+            Na NC Odontologia, cada detalhe é planejado de forma individual.
           </p>
+          <p className="mt-6 max-w-lg text-sm leading-relaxed text-muted-foreground">
+            Muitas pacientes chegam à NC Odontologia querendo suavizar sinais do tempo e realçar a
+            própria beleza, sem perder a naturalidade. Com a harmonização facial bem planejada — e
+            todo o cuidado da equipe — devolvemos equilíbrio, leveza e autoestima, respeitando os
+            seus traços.
+          </p>
+          <blockquote className="mt-8 max-w-lg border-l border-gold pl-6 text-sm leading-relaxed text-ink">
+            Essa é a transformação que buscamos para cada paciente: não outra pessoa, mas a sua
+            melhor versão.
+          </blockquote>
+          <div className="mt-10">
+            <a
+              href="https://wa.me/5511917470620"
+              target="_blank"
+              rel="noreferrer"
+              className="arrow-move inline-flex items-center gap-3 rounded-lg bg-ink px-7 py-3.5 text-[0.8rem] tracking-[0.02em] text-background transition-opacity duration-400 hover:opacity-90"
+            >
+              Quero agendar minha avaliação
+              <ArrowRight className="arrow size-4" strokeWidth={1.4} />
+            </a>
+          </div>
         </Reveal>
         <Reveal className="md:col-span-7" delay={80}>
-          <div className="relative overflow-hidden">
-            <img
-              src={detailImg}
-              alt="Detalhe arquitetônico claro com linha em lilás na clínica NC Odontologia"
-              width={1200}
-              height={900}
-              loading="lazy"
-              className="h-72 w-full object-cover md:h-[26rem]"
-            />
-            <div aria-hidden className="absolute inset-0 bg-lilac/8" />
-          </div>
+          <BeforeAfter
+            image={heroImg}
+            alt="Perfil sereno de paciente em luz natural, representando resultados naturais em harmonização facial"
+            caseLabel="Preenchimento labial · Toxina botulínica · Rinomodelação"
+            caption="Simulação visual com foto ilustrativa — os casos reais da clínica entram aqui após autorização."
+          />
         </Reveal>
       </div>
     </SectionShell>
@@ -570,7 +515,7 @@ function Faq() {
     <SectionShell className="bg-offwhite">
       <div className="grid gap-10 md:grid-cols-12">
         <Reveal className="md:col-span-4">
-          <p className="eyebrow text-lilac">Dúvidas frequentes</p>
+          <p className="eyebrow text-gold">Dúvidas frequentes</p>
           <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
             Perguntas Frequentes
           </h2>
@@ -598,7 +543,7 @@ function Testimonials() {
   return (
     <SectionShell>
       <Reveal className="max-w-2xl">
-        <p className="eyebrow text-lilac">Depoimentos</p>
+        <p className="eyebrow text-gold">Depoimentos</p>
         <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
           Resultados reais, histórias reais
         </h2>
@@ -610,14 +555,14 @@ function Testimonials() {
             <figure className="h-full bg-background p-8 transition-colors duration-500 hover:bg-offwhite md:p-10">
               <div className="flex gap-1" aria-label="5 de 5">
                 {Array.from({ length: 5 }).map((_, s) => (
-                  <Star key={s} className="size-3.5 fill-lilac text-lilac" strokeWidth={0} />
+                  <Star key={s} className="size-3.5 fill-gold text-gold" strokeWidth={0} />
                 ))}
               </div>
               <blockquote className="mt-6 text-sm leading-relaxed text-muted-foreground">
                 “{t.text}”
               </blockquote>
               <figcaption className="mt-8 flex items-center gap-3">
-                <span className="flex size-9 items-center justify-center rounded-full bg-lilac-wash text-[0.65rem] tracking-[0.1em] text-accent-foreground">
+                <span className="flex size-9 items-center justify-center rounded-full bg-gold-wash text-[0.65rem] tracking-[0.1em] text-accent-foreground">
                   {t.initials}
                 </span>
                 <span className="text-sm text-ink">{t.name}</span>
@@ -645,27 +590,21 @@ function Professional() {
           />
         </Reveal>
         <Reveal className="md:col-span-6 md:col-start-7" delay={80}>
-          <p className="eyebrow text-lilac">Quem cuida de você</p>
+          <p className="eyebrow text-gold">Quem cuida de você</p>
           <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
             Conheça quem vai cuidar do seu tratamento
           </h2>
           <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-            O Dr. Ygor conduz pessoalmente cada avaliação de harmonização facial, unindo domínio da
-            anatomia orofacial a um planejamento minucioso. Cada indicação nasce da escuta atenta e
-            da análise técnica do seu rosto — nunca de protocolos padronizados.
-          </p>
-          <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-            Seu compromisso é com a naturalidade: procedimentos discretos, doses individualizadas e
-            resultados que preservam a sua expressão e a sua identidade.
+            Mais do que realizar procedimentos, o Dr. Ygor acredita que harmonização facial deve
+            respeitar a individualidade de cada paciente. Seu foco está em resultados naturais,
+            seguros e elegantes, sempre priorizando planejamento, técnica e responsabilidade. Cada
+            atendimento é realizado com atenção aos detalhes, para que o paciente se sinta
+            confortável durante todo o processo.
           </p>
           <ul className="mt-8 grid gap-3">
-            {[
-              "Especialização em harmonização orofacial",
-              "Planejamento individual para cada rosto",
-              "Resultados naturais e discretos",
-            ].map((b) => (
+            {professionalBullets.map((b) => (
               <li key={b} className="flex items-center gap-3 text-sm text-ink">
-                <Check className="size-3.5 shrink-0 text-lilac" strokeWidth={1.6} />
+                <Check className="size-3.5 shrink-0 text-gold" strokeWidth={1.6} />
                 {b}
               </li>
             ))}
@@ -673,72 +612,5 @@ function Professional() {
         </Reveal>
       </div>
     </SectionShell>
-  );
-}
-
-function FinalCta() {
-  return (
-    <>
-      <SectionShell>
-        <Reveal className="max-w-2xl">
-          <p className="eyebrow text-lilac">Diferenciais</p>
-          <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
-            Por que escolher a NC Odontologia?
-          </h2>
-        </Reveal>
-        <div className="mt-16 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
-          {differentials.map((d, i) => (
-            <Reveal
-              key={d}
-              delay={i * 60}
-              className="bg-background px-8 py-10 transition-colors duration-500 hover:bg-lilac-wash"
-            >
-              <span className="eyebrow text-muted-foreground">0{i + 1}</span>
-              <h3 className="mt-8 text-[1rem] font-medium leading-snug tracking-tight">{d}</h3>
-            </Reveal>
-          ))}
-        </div>
-      </SectionShell>
-
-      <section id="agendar" className="relative overflow-hidden bg-lilac-wash py-28 md:py-36">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-24 -left-16 size-72 border border-lilac-soft/60"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-20 bottom-[-6rem] size-96 border border-lilac-soft/50"
-        />
-        <div className="relative mx-auto max-w-[1400px] px-6 text-center md:px-10">
-          <Reveal>
-            <p className="eyebrow text-lilac">Agendamento</p>
-            <h2 className="mx-auto mt-8 max-w-[22ch] text-[2rem] font-medium leading-[1.12] tracking-tight md:text-[2.8rem]">
-              Vamos conversar sobre o seu rosto?
-            </h2>
-            <p className="mx-auto mt-8 max-w-lg text-sm leading-relaxed text-muted-foreground">
-              Agende uma avaliação. Vamos entender suas expectativas e indicar somente aquilo que
-              realmente faz sentido para você.
-            </p>
-            <div className="mt-12 flex flex-wrap items-center justify-center gap-6">
-              <a
-                href="https://wa.me/5511917470620"
-                target="_blank"
-                rel="noreferrer"
-                className="arrow-move inline-flex items-center gap-3 rounded-lg bg-ink px-7 py-3.5 text-[0.8rem] tracking-[0.02em] text-background transition-opacity duration-400 hover:opacity-90"
-              >
-                Agendar minha avaliação
-                <ArrowRight className="arrow size-4" strokeWidth={1.4} />
-              </a>
-              <Link
-                to="/"
-                className="border-b border-border pb-1 text-[0.82rem] tracking-wide text-muted-foreground transition-colors duration-300 hover:border-lilac hover:text-lilac"
-              >
-                Voltar ao início
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-    </>
   );
 }

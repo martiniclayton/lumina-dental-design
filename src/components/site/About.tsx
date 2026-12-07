@@ -2,6 +2,8 @@ import { ArrowRight, Check } from "lucide-react";
 import clinicImg from "@/assets/clinic.jpg";
 import { Reveal } from "./Reveal";
 
+const WHATSAPP_URL = "https://wa.me/5511917470620";
+
 const benefits = [
   "Planejamento personalizado para cada paciente.",
   "Equipe especializada e em constante atualização.",
@@ -11,7 +13,7 @@ const benefits = [
 
 export function About() {
   return (
-    <section id="clinica" className="bg-offwhite py-28 pb-0 md:pb-0 md:py-36">
+    <section id="clinica" className="bg-offwhite py-16 md:py-24">
       <div className="mx-auto grid max-w-[1400px] gap-14 px-6 md:grid-cols-12 md:gap-20 md:px-10">
         <Reveal className="md:col-span-6">
           <div className="relative overflow-hidden">
@@ -29,7 +31,7 @@ export function About() {
 
         <div className="md:col-span-5 md:col-start-8 md:pt-10">
           <Reveal>
-            <p className="eyebrow text-lilac">Sobre a clínica</p>
+            <p className="eyebrow text-gold">Sobre a clínica</p>
             <h2 className="mt-6 text-[1.8rem] font-medium leading-[1.18] tracking-tight md:text-[2.4rem]">
               O cuidado começa muito antes do tratamento.
             </h2>
@@ -56,22 +58,24 @@ export function About() {
             <ul className="mt-12 grid gap-px border-t border-border">
               {benefits.map((b) => (
                 <li key={b} className="flex items-start gap-3 border-b border-border py-5">
-                  <Check className="mt-0.5 size-4 shrink-0 text-lilac" strokeWidth={1.4} />
+                  <Check className="mt-0.5 size-4 shrink-0 text-gold" strokeWidth={1.4} />
                   <span className="text-sm text-muted-foreground">{b}</span>
                 </li>
               ))}
             </ul>
 
             <div className="mt-12 flex flex-wrap items-center gap-6">
-              <span className="eyebrow rounded-lg bg-lilac-wash px-4 py-2.5 text-accent-foreground">
+              <span className="eyebrow rounded-lg bg-gold-wash px-4 py-2.5 text-accent-foreground">
                 18 anos de confiança
               </span>
               <a
-                href="#contato"
-                className="arrow-move inline-flex items-center gap-3 border-b border-lilac/60 pb-2 text-[0.78rem] tracking-wide text-ink"
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="arrow-move inline-flex items-center gap-3 border-b border-gold/60 pb-2 text-[0.78rem] tracking-wide text-ink"
               >
                 Agendar minha avaliação
-                <ArrowRight className="arrow size-4 text-lilac" strokeWidth={1.2} />
+                <ArrowRight className="arrow size-4 text-gold" strokeWidth={1.2} />
               </a>
             </div>
           </Reveal>

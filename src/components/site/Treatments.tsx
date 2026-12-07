@@ -32,22 +32,24 @@ const treatments = [
   {
     n: "05",
     name: "Implante Dental",
+    href: "/implante",
     text: "Recupere a segurança de morder, falar e sorrir com implantes de alta precisão — função e estética como as de um dente natural.",
   },
   {
     n: "06",
     name: "Prótese Dental",
+    href: "/protese",
     text: "Devolver a função e a beleza do seu sorriso é possível com soluções protéticas planejadas para as suas necessidades.",
   },
 ];
 
 export function Treatments() {
   return (
-    <section id="tratamentos" className="bg-offwhite py-28 md:py-36 pb-0 md:pb-0">
+    <section id="tratamentos" className="bg-offwhite py-16 md:py-24">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <Reveal className="md:col-span-7">
-            <p className="eyebrow text-lilac">Especialidades</p>
+            <p className="eyebrow text-gold">Especialidades</p>
             <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.6rem]">
               Nossos Tratamentos
             </h2>
@@ -76,7 +78,7 @@ export function Treatments() {
               loading="lazy"
               className="h-56 w-full object-cover md:h-64"
             />
-            <div className="absolute inset-0 bg-lilac/8" />
+            <div className="absolute inset-0 bg-gold/8" />
             <p className="absolute bottom-6 left-6 max-w-[22ch] font-display text-lg font-medium tracking-tight text-ink md:left-10">
               Tecnologia e precisão em cada etapa do seu tratamento
             </p>
@@ -107,12 +109,12 @@ function TreatmentCard({
   return (
     <Reveal
       delay={delay}
-      className="group relative bg-background p-8 transition-colors duration-500 hover:bg-lilac-wash md:p-10"
+      className="group relative bg-background p-8 transition-colors duration-500 hover:bg-gold-wash md:p-10"
     >
       <div className="flex items-start justify-between">
         <span className="eyebrow text-muted-foreground">{n}</span>
         <ArrowUpRight
-          className="size-4 text-lilac opacity-0 transition-all duration-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+          className="size-4 text-gold opacity-0 transition-all duration-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
           strokeWidth={1.2}
         />
       </div>
@@ -121,14 +123,14 @@ function TreatmentCard({
       {href ? (
         <Link
           to={href}
-          className="eyebrow mt-8 inline-block border-b border-lilac/50 pb-1 text-ink transition-colors duration-300 hover:text-lilac"
+          className="eyebrow mt-8 inline-block border-b border-gold/50 pb-1 text-ink transition-colors duration-300 hover:text-gold"
         >
           Saiba mais
         </Link>
       ) : (
         <a
           href="#contato"
-          className="eyebrow mt-8 inline-block border-b border-lilac/50 pb-1 text-ink transition-colors duration-300 hover:text-lilac"
+          className="eyebrow mt-8 inline-block border-b border-gold/50 pb-1 text-ink transition-colors duration-300 hover:text-gold"
         >
           Saiba mais
         </a>

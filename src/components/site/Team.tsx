@@ -3,27 +3,27 @@ import p1 from "@/assets/pro-1.jpg";
 import p2 from "@/assets/pro-2.jpg";
 import { Reveal } from "./Reveal";
 
+const WHATSAPP_URL = "https://wa.me/5511917470620";
+
 const team = [
   {
     img: p2,
     name: "Dr. Ygor",
-    role: "Cirurgião-dentista",
-    text: "Atendimento técnico e humanizado, com planejamento individual para cada paciente.",
+    role: "Cirurgião-Dentista",
   },
   {
     img: p1,
     name: "Dra. Mayara",
-    role: "Cirurgiã-dentista",
-    text: "Cuidado atento em cada etapa, priorizando conforto, segurança e resultados naturais.",
+    role: "Cirurgiã-Dentista",
   },
 ];
 
 export function Team() {
   return (
-    <section id="profissionais" className="bg-background py-28 md:py-36 pb-0 md:pb-0">
+    <section id="equipe" className="bg-background py-16 md:py-24">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <Reveal className="max-w-2xl">
-          <p className="eyebrow text-lilac">Profissionais</p>
+          <p className="eyebrow text-gold">Profissionais</p>
           <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.6rem]">
             Profissionais dedicados ao seu sorriso
           </h2>
@@ -49,19 +49,26 @@ export function Team() {
                   className="aspect-[4/5] w-full object-cover grayscale-[15%] transition-all duration-[1200ms] ease-out group-hover:grayscale-0 group-hover:scale-[1.02]"
                 />
               </div>
-              <p className="mt-8 eyebrow text-lilac">{m.role}</p>
+              <p className="mt-8 eyebrow text-gold">{m.role}</p>
               <h3 className="mt-3 text-xl font-medium tracking-tight">{m.name}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{m.text}</p>
               <a
-                href="#contato"
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noreferrer"
                 className="arrow-move mt-8 inline-flex items-center gap-2 text-[0.78rem] tracking-wide text-ink"
               >
                 Agendar consulta
-                <ArrowRight className="arrow size-3.5 text-lilac" strokeWidth={1.2} />
+                <ArrowRight className="arrow size-3.5 text-gold" strokeWidth={1.2} />
               </a>
             </Reveal>
           ))}
         </div>
+
+        <Reveal delay={120}>
+          <p className="mt-10 text-sm leading-relaxed text-muted-foreground">
+            Sobrenomes e CRO a confirmar com a clínica.
+          </p>
+        </Reveal>
       </div>
     </section>
   );

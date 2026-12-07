@@ -1,8 +1,11 @@
 const nav = [
-  { label: "A clínica", href: "#clinica" },
-  { label: "Serviços", href: "#tratamentos" },
-  { label: "Pacientes", href: "#depoimentos" },
-  { label: "Localização", href: "#contato" },
+  { label: "A clínica", href: "/#clinica" },
+  { label: "Serviços", href: "/#tratamentos" },
+  { label: "Como funciona", href: "/#como-funciona" },
+  { label: "Equipe", href: "/#equipe" },
+  { label: "Depoimentos", href: "/#depoimentos" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Localização", href: "/#localizacao" },
 ];
 
 export function Footer() {
@@ -15,18 +18,18 @@ export function Footer() {
               NC Odontologia
             </span>
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Naturalidade e confiança na odontologia. CRO-SP 10155.
+              Naturalidade e confiança na odontologia.
             </p>
           </div>
 
           <div className="md:col-span-3 md:col-start-7">
-            <p className="eyebrow text-lilac">Navegação</p>
+            <p className="eyebrow text-gold">Navegação</p>
             <ul className="mt-6 space-y-3">
               {nav.map((n) => (
                 <li key={n.href}>
                   <a
                     href={n.href}
-                    className="text-sm text-muted-foreground transition-colors duration-300 hover:text-lilac"
+                    className="text-sm text-muted-foreground transition-colors duration-300 hover:text-gold"
                   >
                     {n.label}
                   </a>
@@ -36,7 +39,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <p className="eyebrow text-lilac">Contato</p>
+            <p className="eyebrow text-gold">Contato</p>
             <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
               <li>(11) 9 1747-0620</li>
               <li>ncodontologia99@gmail.com</li>
@@ -52,7 +55,7 @@ export function Footer() {
 
         <div className="mt-20 border-t border-border pt-8">
           <p className="eyebrow text-muted-foreground">
-            © 2008–2026 NC Odontologia. Todos os direitos reservados.
+            © 2026 NC Odontologia. Todos os direitos reservados.
           </p>
         </div>
       </div>
