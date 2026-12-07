@@ -17,7 +17,7 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section id="como-funciona" className="bg-gold-wash py-28 md:py-36">
+    <section id="como-funciona" className="bg-gold-wash py-16 md:py-24">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <Reveal className="max-w-2xl">
           <p className="eyebrow text-gold">Como funciona</p>

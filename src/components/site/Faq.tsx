@@ -33,7 +33,7 @@ const faq: Array<[string, string]> = [
 
 export function Faq() {
   return (
-    <section id="faq" className="bg-offwhite py-28 md:py-36">
+    <section id="faq" className="bg-offwhite py-16 md:py-24">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="grid gap-10 md:grid-cols-12">
           <Reveal className="md:col-span-4">

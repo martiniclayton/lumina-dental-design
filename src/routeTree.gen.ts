@@ -16,6 +16,8 @@ import { Route as ImplanteRouteImport } from './routes/implante'
 import { Route as OrtodontiaRouteImport } from './routes/ortodontia'
 import { Route as PeriodontiaRouteImport } from './routes/periodontia'
 import { Route as ProteseRouteImport } from './routes/protese'
+import { Route as BlogEsteticaRouteImport } from './routes/blog/estetica'
+import { Route as BlogOdontologiaRouteImport } from './routes/blog/odontologia'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +54,16 @@ const ProteseRoute = ProteseRouteImport.update({
   path: '/protese',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogEsteticaRoute = BlogEsteticaRouteImport.update({
+  id: '/blog/estetica',
+  path: '/blog/estetica',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogOdontologiaRoute = BlogOdontologiaRouteImport.update({
+  id: '/blog/odontologia',
+  path: '/blog/odontologia',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +73,8 @@ export interface FileRoutesByFullPath {
   '/ortodontia': typeof OrtodontiaRoute
   '/periodontia': typeof PeriodontiaRoute
   '/protese': typeof ProteseRoute
+  '/blog/estetica': typeof BlogEsteticaRoute
+  '/blog/odontologia': typeof BlogOdontologiaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +84,8 @@ export interface FileRoutesByTo {
   '/ortodontia': typeof OrtodontiaRoute
   '/periodontia': typeof PeriodontiaRoute
   '/protese': typeof ProteseRoute
+  '/blog/estetica': typeof BlogEsteticaRoute
+  '/blog/odontologia': typeof BlogOdontologiaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +96,8 @@ export interface FileRoutesById {
   '/ortodontia': typeof OrtodontiaRoute
   '/periodontia': typeof PeriodontiaRoute
   '/protese': typeof ProteseRoute
+  '/blog/estetica': typeof BlogEsteticaRoute
+  '/blog/odontologia': typeof BlogOdontologiaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +109,8 @@ export interface FileRouteTypes {
     | '/ortodontia'
     | '/periodontia'
     | '/protese'
+    | '/blog/estetica'
+    | '/blog/odontologia'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +120,8 @@ export interface FileRouteTypes {
     | '/ortodontia'
     | '/periodontia'
     | '/protese'
+    | '/blog/estetica'
+    | '/blog/odontologia'
   id:
     | '__root__'
     | '/'
@@ -109,6 +131,8 @@ export interface FileRouteTypes {
     | '/ortodontia'
     | '/periodontia'
     | '/protese'
+    | '/blog/estetica'
+    | '/blog/odontologia'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +143,8 @@ export interface RootRouteChildren {
   OrtodontiaRoute: typeof OrtodontiaRoute
   PeriodontiaRoute: typeof PeriodontiaRoute
   ProteseRoute: typeof ProteseRoute
+  BlogEsteticaRoute: typeof BlogEsteticaRoute
+  BlogOdontologiaRoute: typeof BlogOdontologiaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +198,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProteseRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/estetica': {
+      id: '/blog/estetica'
+      path: '/blog/estetica'
+      fullPath: '/blog/estetica'
+      preLoaderRoute: typeof BlogEsteticaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/odontologia': {
+      id: '/blog/odontologia'
+      path: '/blog/odontologia'
+      fullPath: '/blog/odontologia'
+      preLoaderRoute: typeof BlogOdontologiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +223,8 @@ const rootRouteChildren: RootRouteChildren = {
   OrtodontiaRoute: OrtodontiaRoute,
   PeriodontiaRoute: PeriodontiaRoute,
   ProteseRoute: ProteseRoute,
+  BlogEsteticaRoute: BlogEsteticaRoute,
+  BlogOdontologiaRoute: BlogOdontologiaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

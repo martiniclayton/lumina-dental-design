@@ -45,7 +45,7 @@ const treatments = [
 
 export function Treatments() {
   return (
-    <section id="tratamentos" className="bg-offwhite py-28 md:py-36">
+    <section id="tratamentos" className="bg-offwhite py-16 md:py-24">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <Reveal className="md:col-span-7">

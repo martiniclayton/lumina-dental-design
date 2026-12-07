@@ -28,7 +28,7 @@ export function TreatmentPanels() {
             ESTÉTICA
           </h2>
           <div className="absolute inset-x-6 bottom-11 z-10 flex justify-center md:bottom-12">
-            <Link to="/harmonizacao-facial" className={PANEL_CTA}>
+            <Link to="/blog/estetica" className={PANEL_CTA}>
               PROCEDIMENTOS ESTÉTICOS
             </Link>
           </div>
@@ -48,9 +48,9 @@ export function TreatmentPanels() {
             ODONTOLOGIA
           </h2>
           <div className="absolute inset-x-6 bottom-11 z-10 flex justify-center md:bottom-12">
-            <a href="#tratamentos" className={PANEL_CTA}>
+            <Link to="/blog/odontologia" className={PANEL_CTA}>
               TRATAMENTOS ODONTOLÓGICOS
-            </a>
+            </Link>
           </div>
         </div>
       </div>

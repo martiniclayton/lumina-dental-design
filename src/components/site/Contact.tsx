@@ -5,7 +5,7 @@ const WHATSAPP_URL = "https://wa.me/5511917470620";
 
 export function Contact() {
   return (
-    <section id="localizacao" className="bg-background py-28 md:py-36">
+    <section id="localizacao" className="bg-background py-16 md:py-24">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <Reveal className="max-w-2xl">
           <p className="eyebrow text-gold">Localização</p>

@@ -33,7 +33,7 @@ export function CtaBand() {
   };
 
   return (
-    <section id="agendamento" className="relative overflow-hidden bg-gold-wash py-28 md:py-36">
+    <section id="agendamento" className="relative overflow-hidden bg-gold-wash py-16 md:py-24">
       <div
         aria-hidden
         className="pointer-events-none absolute -top-24 -left-16 size-72 border border-gold-soft/60"

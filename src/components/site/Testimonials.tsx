@@ -21,7 +21,7 @@ const small = [
 
 export function Testimonials() {
   return (
-    <section id="depoimentos" className="bg-background py-28 md:py-36 ">
+    <section id="depoimentos" className="bg-background py-16 md:py-24 ">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <Reveal className="max-w-2xl">
           <p className="eyebrow text-gold">Depoimentos de pacientes</p>
