@@ -1,14 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
-import { Special } from "@/components/site/Special";
+import { Treatments } from "@/components/site/Treatments";
+import { HowItWorks } from "@/components/site/HowItWorks";
 import { About } from "@/components/site/About";
 import { Team } from "@/components/site/Team";
-import { Treatments } from "@/components/site/Treatments";
+import { BeforeAfter } from "@/components/site/BeforeAfter";
 import { Testimonials } from "@/components/site/Testimonials";
+import { Faq } from "@/components/site/Faq";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
+import { Reveal } from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -39,11 +42,33 @@ function Index() {
       <Navbar />
       <main>
         <Hero />
-        <About />
-        <Special />
-        <Team />
         <Treatments />
+        <HowItWorks />
+        <About />
+        <Team />
+        <section id="resultados" className="bg-background py-28 md:py-36">
+          <div className="mx-auto max-w-[1400px] px-6 md:px-10">
+            <Reveal className="max-w-2xl">
+              <p className="eyebrow text-lilac">Resultados</p>
+              <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.6rem]">
+                Antes e depois
+              </h2>
+              <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+                Arraste a linha para comparar. O resultado de cada tratamento é único — o seu plano
+                é construído na avaliação.
+              </p>
+            </Reveal>
+            <Reveal className="mt-16" delay={100}>
+              <BeforeAfter
+                image="/hero-poster.jpg?v=2"
+                alt="Sorriso natural com dentes brancos em fundo claro"
+                caption="Simulação visual com foto ilustrativa — os casos reais da clínica entram aqui após autorização."
+              />
+            </Reveal>
+          </div>
+        </section>
         <Testimonials />
+        <Faq />
         <CtaBand />
         <Contact />
       </main>

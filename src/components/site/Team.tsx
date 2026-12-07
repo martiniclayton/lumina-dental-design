@@ -3,24 +3,24 @@ import p1 from "@/assets/pro-1.jpg";
 import p2 from "@/assets/pro-2.jpg";
 import { Reveal } from "./Reveal";
 
+const WHATSAPP_URL = "https://wa.me/5511917470620";
+
 const team = [
   {
     img: p2,
     name: "Dr. Ygor",
-    role: "Cirurgião-dentista",
-    text: "Atendimento técnico e humanizado, com planejamento individual para cada paciente.",
+    role: "Cirurgião-Dentista",
   },
   {
     img: p1,
     name: "Dra. Mayara",
-    role: "Cirurgiã-dentista",
-    text: "Cuidado atento em cada etapa, priorizando conforto, segurança e resultados naturais.",
+    role: "Cirurgiã-Dentista",
   },
 ];
 
 export function Team() {
   return (
-    <section id="profissionais" className="bg-background py-28 md:py-36 pb-0 md:pb-0">
+    <section id="equipe" className="bg-background py-28 md:py-36">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <Reveal className="max-w-2xl">
           <p className="eyebrow text-lilac">Profissionais</p>
@@ -51,9 +51,10 @@ export function Team() {
               </div>
               <p className="mt-8 eyebrow text-lilac">{m.role}</p>
               <h3 className="mt-3 text-xl font-medium tracking-tight">{m.name}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{m.text}</p>
               <a
-                href="#contato"
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noreferrer"
                 className="arrow-move mt-8 inline-flex items-center gap-2 text-[0.78rem] tracking-wide text-ink"
               >
                 Agendar consulta
@@ -62,6 +63,12 @@ export function Team() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal delay={120}>
+          <p className="mt-10 text-sm leading-relaxed text-muted-foreground">
+            Sobrenomes e CRO a confirmar com a clínica.
+          </p>
+        </Reveal>
       </div>
     </section>
   );

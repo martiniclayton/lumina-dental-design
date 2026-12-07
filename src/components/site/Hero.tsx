@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 const heroVideoUrl = "/hero-video.mp4";
 const heroPosterUrl = "/hero-poster.jpg?v=2";
+const WHATSAPP_URL = "https://wa.me/5511917470620";
 
 const tags = [
   "18+ anos de experiência",
@@ -83,7 +84,9 @@ export function Hero() {
           </p>
           <div className="mt-12 flex flex-wrap items-center gap-8">
             <a
-              href="#contato"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noreferrer"
               className="arrow-move glass-light inline-flex items-center gap-3 rounded-lg px-7 py-3.5 text-[0.8rem] tracking-[0.02em] text-background transition-colors duration-400"
             >
               Agendar avaliação

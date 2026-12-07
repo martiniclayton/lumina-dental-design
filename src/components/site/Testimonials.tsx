@@ -5,12 +5,17 @@ const small = [
   {
     name: "Gediel Souza Pereira",
     initials: "GS",
-    text: "Atendimento excelente do início ao fim. A Dra. Mayara explicou cada etapa com muita clareza e paciência.",
+    text: "Clínica com excelentes profissionais, que explica o tratamento de forma clara, sendo honesto sobre a saúde bucal, é um sinal de competência e transparência, além de serem atenciosos, demonstrando preocupações genuínas com o seu conforto, fazendo você se sentir à vontade durante a consulta. Um ambiente acolhedor para cuidar do seu sorriso com tranquilidade.",
   },
   {
-    name: "Ricardo Oliveira",
-    initials: "RO",
-    text: "Profissionalismo e cuidado em cada detalhe. Saí da clínica seguro e muito satisfeito com o resultado.",
+    name: "Raquel De Freitas Silva",
+    initials: "RF",
+    text: "Adorei fazer meu tratamento! Todos sempre muito atenciosos comigo e me senti segura durante todo o processo. Fiz ortodontia e harmonização facial, e fiquei muito feliz com os resultados. Tudo ficou muito natural, exatamente como eu esperava.",
+  },
+  {
+    name: "Francisca Alves",
+    initials: "FA",
+    text: "Fiz minha prótese na NC Odontologia e fiquei muito satisfeita com o resultado. Fui muito bem atendida desde a primeira consulta, sempre com muita atenção, carinho e paciência. A prótese ficou confortável e me devolveu a segurança para sorrir. Recomendo de coração!",
   },
 ];
 
@@ -33,8 +38,9 @@ export function Testimonials() {
             <figure className="glass-panel h-full border border-border p-10 shadow-soft md:p-14">
               <Rating count={5} />
               <blockquote className="mt-8 font-display text-[1.3rem] font-normal leading-[1.45] tracking-tight text-ink md:text-[1.6rem]">
-                “Atendimento impecável do Dr. Ygor e de toda a equipe. Profissionalismo, honestidade e
-                um cuidado humanizado que faz toda a diferença. Recomendo de olhos fechados.”
+                “O profissionalismo é algo que sobra neste local! Dentista Ygor sempre muito
+                atencioso e focado no bem estar do paciente, entregando um resultado fantástico em
+                todas as consultas. Com certeza ganharam mais um cliente. Super recomendo.”
               </blockquote>
               <figcaption className="mt-10 flex items-center gap-4">
                 <span className="flex size-11 items-center justify-center rounded-full bg-lilac-wash text-[0.7rem] tracking-[0.12em] text-accent-foreground">
@@ -42,7 +48,7 @@ export function Testimonials() {
                 </span>
                 <span>
                   <span className="block text-sm text-ink">Gabriel Kineipp</span>
-                  <span className="eyebrow text-muted-foreground">Paciente</span>
+                  <span className="eyebrow text-muted-foreground">Avaliação no Google</span>
                 </span>
               </figcaption>
             </figure>
@@ -60,7 +66,10 @@ export function Testimonials() {
                     <span className="flex size-9 items-center justify-center rounded-full bg-lilac-wash text-[0.65rem] tracking-[0.1em] text-accent-foreground">
                       {t.initials}
                     </span>
-                    <span className="text-sm text-ink">{t.name}</span>
+                    <span>
+                      <span className="block text-sm text-ink">{t.name}</span>
+                      <span className="eyebrow text-muted-foreground">Avaliação no Google</span>
+                    </span>
                   </figcaption>
                 </figure>
               </Reveal>

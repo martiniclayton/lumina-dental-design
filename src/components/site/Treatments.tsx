@@ -32,18 +32,20 @@ const treatments = [
   {
     n: "05",
     name: "Implante Dental",
+    href: "/implante",
     text: "Recupere a segurança de morder, falar e sorrir com implantes de alta precisão — função e estética como as de um dente natural.",
   },
   {
     n: "06",
     name: "Prótese Dental",
+    href: "/protese",
     text: "Devolver a função e a beleza do seu sorriso é possível com soluções protéticas planejadas para as suas necessidades.",
   },
 ];
 
 export function Treatments() {
   return (
-    <section id="tratamentos" className="bg-offwhite py-28 md:py-36 pb-0 md:pb-0">
+    <section id="tratamentos" className="bg-offwhite py-28 md:py-36">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <Reveal className="md:col-span-7">

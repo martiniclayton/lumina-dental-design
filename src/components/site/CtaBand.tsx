@@ -1,9 +1,39 @@
+import { useRef, useState } from "react";
+import type { FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "./Reveal";
 
+const WHATSAPP_URL = "https://wa.me/5511917470620";
+
 export function CtaBand() {
+  const [nome, setNome] = useState("");
+  const [telefone, setTelefone] = useState("");
+  const [mensagem, setMensagem] = useState("");
+  const nomeRef = useRef<HTMLInputElement>(null);
+  const telefoneRef = useRef<HTMLInputElement>(null);
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!nome) {
+      nomeRef.current?.focus();
+      return;
+    }
+    if (!telefone) {
+      telefoneRef.current?.focus();
+      return;
+    }
+    window.open(
+      WHATSAPP_URL +
+        "?text=" +
+        encodeURIComponent(
+          "Olá! Meu nome é " + nome + ". Meu telefone é " + telefone + "." + (mensagem ? " " + mensagem : ""),
+        ),
+      "_blank",
+    );
+  };
+
   return (
-    <section className="relative overflow-hidden bg-lilac-wash py-28 md:py-36">
+    <section id="agendamento" className="relative overflow-hidden bg-lilac-wash py-28 md:py-36">
       <div
         aria-hidden
         className="pointer-events-none absolute -top-24 -left-16 size-72 border border-lilac-soft/60"
@@ -28,15 +58,86 @@ export function CtaBand() {
             adequado para você.
           </p>
           <a
-            href="#contato"
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noreferrer"
             className="arrow-move mt-12 inline-flex items-center gap-3 rounded-lg bg-ink px-8 py-3.5 text-[0.85rem] tracking-[0.01em] text-primary-foreground transition-colors duration-400 hover:bg-primary"
           >
             Agendar minha avaliação
             <ArrowRight className="arrow size-4" strokeWidth={1.2} />
           </a>
           <p className="eyebrow mt-8 text-muted-foreground">
-            Ou ligue para (11) 9 1747-0620 — Seg–Sex: 09h–18h · Sáb: 09h–13h
+            WhatsApp: (11) 9 1747-0620 · Seg–sex 09:00–18:00 · Sáb 09:00–13:00
           </p>
+        </Reveal>
+
+        <Reveal delay={120} className="mx-auto mt-16 max-w-2xl text-left">
+          <form
+            onSubmit={handleSubmit}
+            className="border border-border bg-background p-8 shadow-soft md:p-10"
+          >
+            <h3 className="text-[1.3rem] font-medium tracking-tight text-ink">
+              Prefere que a gente te chame?
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Preencha os dados abaixo e envie — sua mensagem vai direto para o WhatsApp da
+              clínica.
+            </p>
+            <div className="mt-10 space-y-8">
+              <div>
+                <label htmlFor="nome" className="eyebrow text-muted-foreground">
+                  Nome
+                </label>
+                <input
+                  ref={nomeRef}
+                  id="nome"
+                  name="nome"
+                  type="text"
+                  value={nome}
+                  onChange={(e) => setNome(e.target.value)}
+                  className="mt-3 w-full border-b border-input bg-transparent px-1 py-4 text-[0.95rem] text-ink outline-none transition-colors duration-300 focus:border-lilac"
+                />
+              </div>
+              <div>
+                <label htmlFor="telefone" className="eyebrow text-muted-foreground">
+                  Telefone
+                </label>
+                <input
+                  ref={telefoneRef}
+                  id="telefone"
+                  name="telefone"
+                  type="tel"
+                  value={telefone}
+                  onChange={(e) => setTelefone(e.target.value)}
+                  className="mt-3 w-full border-b border-input bg-transparent px-1 py-4 text-[0.95rem] text-ink outline-none transition-colors duration-300 focus:border-lilac"
+                />
+              </div>
+              <div>
+                <label htmlFor="mensagem" className="eyebrow text-muted-foreground">
+                  Como podemos ajudar?
+                </label>
+                <textarea
+                  id="mensagem"
+                  name="mensagem"
+                  rows={4}
+                  value={mensagem}
+                  onChange={(e) => setMensagem(e.target.value)}
+                  className="mt-3 w-full resize-none border-b border-input bg-transparent px-1 py-4 text-[0.95rem] text-ink outline-none transition-colors duration-300 focus:border-lilac"
+                />
+              </div>
+            </div>
+            <button
+              type="submit"
+              className="arrow-move mt-10 inline-flex w-full items-center justify-center gap-3 rounded-lg border border-lilac/40 bg-lilac-wash px-8 py-3.5 text-[0.85rem] tracking-[0.01em] text-accent-foreground transition-colors duration-400 hover:bg-lilac hover:text-primary-foreground sm:w-auto"
+            >
+              Enviar pelo WhatsApp
+              <ArrowRight className="arrow size-4" strokeWidth={1.2} />
+            </button>
+            <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+              Ao enviar, o WhatsApp será aberto com a sua mensagem pronta — nada é enviado sem a
+              sua confirmação.
+            </p>
+          </form>
         </Reveal>
       </div>
     </section>

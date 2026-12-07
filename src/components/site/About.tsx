@@ -2,6 +2,8 @@ import { ArrowRight, Check } from "lucide-react";
 import clinicImg from "@/assets/clinic.jpg";
 import { Reveal } from "./Reveal";
 
+const WHATSAPP_URL = "https://wa.me/5511917470620";
+
 const benefits = [
   "Planejamento personalizado para cada paciente.",
   "Equipe especializada e em constante atualização.",
@@ -11,7 +13,7 @@ const benefits = [
 
 export function About() {
   return (
-    <section id="clinica" className="bg-offwhite py-28 pb-0 md:pb-0 md:py-36">
+    <section id="clinica" className="bg-offwhite py-28 md:py-36">
       <div className="mx-auto grid max-w-[1400px] gap-14 px-6 md:grid-cols-12 md:gap-20 md:px-10">
         <Reveal className="md:col-span-6">
           <div className="relative overflow-hidden">
@@ -67,7 +69,9 @@ export function About() {
                 18 anos de confiança
               </span>
               <a
-                href="#contato"
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noreferrer"
                 className="arrow-move inline-flex items-center gap-3 border-b border-lilac/60 pb-2 text-[0.78rem] tracking-wide text-ink"
               >
                 Agendar minha avaliação

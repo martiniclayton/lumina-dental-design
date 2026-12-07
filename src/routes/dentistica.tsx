@@ -1,9 +1,12 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Check, Star } from "lucide-react";
 import heroImg from "@/assets/hero.jpg";
-import detailImg from "@/assets/detail.jpg";
 import { Reveal } from "@/components/site/Reveal";
 import { Footer } from "@/components/site/Footer";
+import { SectionShell } from "@/components/site/SectionShell";
+import { TreatmentPageHeader } from "@/components/site/TreatmentPageHeader";
+import { TreatmentFinalCta } from "@/components/site/TreatmentFinalCta";
+import { BeforeAfter } from "@/components/site/BeforeAfter";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 export const Route = createFileRoute("/dentistica")({
@@ -20,13 +23,6 @@ export const Route = createFileRoute("/dentistica")({
   component: Dentistica,
 });
 
-const nav = [
-  { label: "A clínica", href: "/#clinica" },
-  { label: "Serviços", href: "/#tratamentos" },
-  { label: "Pacientes", href: "/#depoimentos" },
-  { label: "Localização", href: "/#contato" },
-];
-
 const h2 = "mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]";
 const cell = "group bg-background p-8 transition-colors duration-500 hover:bg-lilac-wash md:p-10";
 const btn = "arrow-move inline-flex items-center gap-3 rounded-lg bg-ink px-7 py-3.5 text-[0.8rem] tracking-[0.02em] text-background transition-opacity duration-400 hover:opacity-90";
@@ -41,8 +37,6 @@ const concerns = [
   ["Diferenças na proporção dos dentes", "Dentes desproporcionais entre si podem afetar a harmonia do sorriso."],
   ["Lesões de cárie", "Cáries tratadas a tempo preservam mais estrutura dental saudável."],
 ];
-
-const benefits = ["Recuperação da estrutura dental", "Preservação de dentes naturais", "Melhora da mastigação", "Harmonização do sorriso", "Correção de pequenos detalhes", "Mais confiança ao sorrir"];
 
 const treatments = [
   ["Clareamento Dental", "Ajuda a recuperar o brilho do sorriso de forma segura e planejada, respeitando as características e a sensibilidade de cada paciente."],
@@ -59,99 +53,42 @@ const steps = [
   ["Ajustes e acompanhamento", "Avaliamos o resultado, realizamos os ajustes necessários e orientamos sobre os cuidados para preservar o tratamento."],
 ];
 
-const differentials = [
-  ["Planejamento personalizado", "Cada tratamento é pensado para as características e os objetivos únicos de cada paciente."],
-  ["Naturalidade em cada resultado", "Buscamos sempre resultados que respeitem a identidade do seu sorriso."],
-  ["Materiais de qualidade", "Utilizamos materiais reconhecidos por durabilidade e resultado estético."],
-  ["Atendimento humanizado", "Você é ouvido e acompanhado em cada etapa do tratamento."],
-  ["Preservação da estrutura dental", "Priorizamos abordagens conservadoras sempre que possível."],
-  ["Acompanhamento próximo", "Seguimos com você além do consultório, orientando os cuidados necessários."],
-];
-
 const faq = [
-  ["O clareamento enfraquece os dentes?", "Não. Quando indicado e acompanhado por um profissional, o clareamento é seguro e não enfraquece a estrutura dental. Avaliamos a saúde dos dentes antes de iniciar."],
-  ["O clareamento causa sensibilidade?", "Alguns pacientes podem sentir sensibilidade temporária durante o tratamento. Ajustamos o protocolo e indicamos cuidados para tornar o processo mais confortável."],
-  ["Quanto tempo dura uma restauração em resina?", "Depende dos hábitos, da higiene e das consultas de manutenção. Com bons cuidados, uma restauração bem executada pode durar muitos anos."],
-  ["Facetas em resina desgastam os dentes?", "Na maioria dos casos o desgaste é mínimo ou inexistente. Priorizamos abordagens conservadoras que preservam o máximo da estrutura natural."],
-  ["Todas as manchas saem com clareamento?", "Nem sempre. Algumas manchas respondem melhor a restaurações ou facetas. Na avaliação identificamos a origem da mancha e o caminho mais indicado."],
-  ["Como saber qual tratamento é indicado para mim?", "Somente uma avaliação clínica permite definir o tratamento ideal. Analisamos seus dentes, seus objetivos e indicamos apenas o que faz sentido para o seu caso."],
+  ["O clareamento enfraquece os dentes?", "Quando realizado com indicação e acompanhamento profissional, o clareamento não enfraquece os dentes. O tratamento deve ser planejado de acordo com a saúde bucal e a sensibilidade de cada paciente."],
+  ["O clareamento causa sensibilidade?", "Algumas pessoas podem apresentar sensibilidade temporária. Durante a avaliação, o profissional analisa o caso e orienta os cuidados necessários para tornar o tratamento mais confortável."],
+  ["Quanto tempo dura uma restauração em resina?", "A durabilidade depende de fatores como tamanho da restauração, hábitos do paciente, mordida, higiene bucal e acompanhamento periódico."],
+  ["Facetas em resina desgastam os dentes?", "Isso depende de cada caso. Em muitas situações, é possível trabalhar de forma conservadora, com pouco ou nenhum desgaste. A indicação correta só pode ser feita após avaliação."],
+  ["Todas as manchas saem com clareamento?", "Não. Algumas alterações de cor podem exigir outros tratamentos. Por isso, é importante identificar a causa antes de escolher o procedimento."],
+  ["Como saber qual tratamento é indicado para mim?", "A indicação depende da saúde dos dentes, das características do sorriso e do resultado desejado. A avaliação permite definir a opção mais segura e adequada."],
 ];
 
 const reviews = [
-  ["Rafa", "Atendimento impecável do início ao fim. Fiz restaurações e o resultado ficou super natural."],
-  ["Vanessa Sousa", "Equipe atenciosa, explica tudo com calma. Meu clareamento ficou lindo e sem sensibilidade."],
-  ["Gabriela Carlech", "Me senti acolhida em todas as consultas. Hoje sorrio com muito mais confiança."],
-  ["Jessica Rodrigues", "Profissionais cuidadosos e detalhistas. Recomendo de olhos fechados!"],
+  ["Rafa", "Fiz clareamento de dente com a Dra. Mayara Lemos e o atendimento foi muito atencioso e explicativo, fiquei feliz com o resultado e saí de lá com mais autoestima. Também já havia feito restauração de dente e tudo ocorreu muito bem sem nenhuma complicação. Sem dúvidas uma excelente profissional."],
+  ["Vanessa Sousa", "Clínica maravilhosa e excelente atendimento. Dra. Mayara uma profissional excepcional."],
+  ["Gabriela Carlech", "A clínica é muito organizada e limpa, a Dra. Mayara é excelente."],
+  ["Jessica Rodrigues", "A melhor clínica! Com os melhores atendentes e principalmente dentistas excepcionais, não troco por nada."],
 ];
 
 function Dentistica() {
   return (
     <div className="min-h-screen bg-background">
-      <PageHeader />
+      <TreatmentPageHeader />
       <main>
         <HeroSection />
         <Concerns />
-        <Benefits />
         <Treatments />
         <Steps />
-        <Naturalness />
-        <Differentials />
+        <Results />
         <Faq />
         <Reviews />
-        <FinalCta />
+        <TreatmentFinalCta
+          title="Vamos cuidar dos detalhes do seu sorriso?"
+          text="Agende uma avaliação para entender quais tratamentos podem recuperar a saúde, a função e a harmonia do seu sorriso de forma personalizada."
+          ctaLabel="Agendar minha avaliação"
+        />
       </main>
       <Footer />
     </div>
-  );
-}
-
-function PageHeader() {
-  return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-2xl">
-      <div className="mx-auto flex h-20 max-w-[1400px] items-center justify-between px-6 md:px-10">
-        <Link to="/" className="flex items-baseline gap-2 text-ink">
-          <span className="font-display text-[1.35rem] font-medium leading-none tracking-[-0.01em]">
-            NC
-          </span>
-          <span className="eyebrow hidden text-[0.55rem] text-lilac sm:block">Odontologia</span>
-        </Link>
-
-        <nav className="hidden items-center gap-9 lg:flex">
-          {nav.map((n) => (
-            <a
-              key={n.href}
-              href={n.href}
-              className="text-[0.82rem] tracking-[0.01em] text-muted-foreground transition-colors duration-300 hover:text-lilac"
-            >
-              {n.label}
-            </a>
-          ))}
-        </nav>
-
-        <a
-          href="#agendar"
-          className="rounded-lg border border-lilac/40 bg-lilac-wash px-5 py-2.5 text-[0.8rem] tracking-[0.01em] text-accent-foreground transition-all duration-400 hover:bg-lilac hover:text-primary-foreground"
-        >
-          Agendar consulta
-        </a>
-      </div>
-    </header>
-  );
-}
-
-function SectionShell({
-  children,
-  className = "bg-background",
-  id,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  id?: string;
-}) {
-  return (
-    <section id={id} className={`${className} py-24 md:py-32`}>
-      <div className="mx-auto max-w-[1400px] px-6 md:px-10">{children}</div>
-    </section>
   );
 }
 
@@ -230,32 +167,6 @@ function Concerns() {
   );
 }
 
-function Benefits() {
-  return (
-    <SectionShell className="bg-offwhite">
-      <div className="grid gap-10 md:grid-cols-12">
-        <Reveal className="md:col-span-5">
-          <p className="eyebrow text-lilac">Benefícios</p>
-          <h2 className={h2}>Muito além da aparência do sorriso.</h2>
-          <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-            A Dentística também tem um papel importante na recuperação da saúde, da função e da estrutura dos dentes. Cada tratamento deve ser planejado considerando não apenas a estética, mas também a mastigação, a resistência dental e a preservação do sorriso ao longo do tempo.
-          </p>
-        </Reveal>
-        <Reveal className="md:col-span-6 md:col-start-7" delay={80}>
-          <ul className="border-t border-border">
-            {benefits.map((b) => (
-              <li key={b} className="flex items-center gap-4 border-b border-border py-5 text-[0.95rem] text-ink">
-                <Check className="size-4 shrink-0 text-lilac" strokeWidth={1.6} />
-                {b}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </div>
-    </SectionShell>
-  );
-}
-
 function Treatments() {
   return (
     <SectionShell>
@@ -296,20 +207,17 @@ function Steps() {
   );
 }
 
-function Naturalness() {
+function Results() {
   return (
     <SectionShell>
       <div className="grid gap-10 md:grid-cols-12 md:items-center">
         <Reveal className="md:col-span-6">
-          <div className="grid grid-cols-2 gap-px bg-border">
-            {["Antes", "Depois"].map((l) => (
-              <div key={l} className="relative bg-background">
-                <img src={detailImg} alt={`${l} — restauração de diastema`} width={1200} height={900} loading="lazy" className={`h-72 w-full object-cover md:h-96 ${l === "Antes" ? "grayscale" : ""}`} />
-                <span className="eyebrow absolute top-4 left-4 rounded-lg bg-background/80 px-3 py-1 text-ink backdrop-blur">{l}</span>
-              </div>
-            ))}
-          </div>
-          <p className="eyebrow mt-4 text-muted-foreground">Antes / Depois — Restauração de diastema</p>
+          <BeforeAfter
+            image="/hero-poster.jpg?v=2"
+            alt="Antes e depois — restauração de diastema"
+            caseLabel="Restauração de diastema"
+            caption="Simulação visual com foto ilustrativa — os casos reais da clínica entram aqui após autorização."
+          />
         </Reveal>
         <Reveal className="md:col-span-5 md:col-start-8" delay={80}>
           <p className="eyebrow text-lilac">Naturalidade</p>
@@ -323,38 +231,11 @@ function Naturalness() {
           <p className="mt-4 border-l border-lilac pl-5 text-sm leading-relaxed text-ink">
             Essa é a transformação que buscamos para cada paciente: não a perfeição, mas a confiança de se olhar no espelho e gostar do que vê.
           </p>
-          <a href="#agendar" className={`${btn} mt-10`}>
+          <a href="https://wa.me/5511917470620" target="_blank" rel="noreferrer" className={`${btn} mt-10`}>
             Quero transformar meu sorriso
             <ArrowRight className="arrow size-4" strokeWidth={1.4} />
           </a>
         </Reveal>
-      </div>
-    </SectionShell>
-  );
-}
-
-function Differentials() {
-  return (
-    <SectionShell className="bg-offwhite">
-      <div className="grid gap-8 md:grid-cols-12 md:items-end">
-        <Reveal className="md:col-span-6">
-          <p className="eyebrow text-lilac">Diferenciais</p>
-          <h2 className={h2}>Um cuidado acolhedor em todas as etapas.</h2>
-        </Reveal>
-        <Reveal className="md:col-span-5 md:col-start-8" delay={80}>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            Aqui, cada tratamento equilibra saúde, função e estética de acordo com os seus objetivos — sempre com um atendimento acolhedor, transparente e responsável em todas as etapas.
-          </p>
-        </Reveal>
-      </div>
-      <div className="mt-16 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
-        {differentials.map(([name, text], i) => (
-          <Reveal key={name} delay={(i % 3) * 70} className={cell}>
-            <span className="eyebrow text-muted-foreground">0{i + 1}</span>
-            <h3 className="mt-10 text-[1.1rem] font-medium tracking-tight">{name}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>
-          </Reveal>
-        ))}
       </div>
     </SectionShell>
   );
@@ -405,30 +286,5 @@ function Reviews() {
         ))}
       </div>
     </SectionShell>
-  );
-}
-
-function FinalCta() {
-  return (
-    <section id="agendar" className="relative overflow-hidden bg-lilac-wash py-28 md:py-36">
-      <div aria-hidden className="pointer-events-none absolute -top-24 -left-16 size-72 border border-lilac-soft/60" />
-      <div aria-hidden className="pointer-events-none absolute -right-20 bottom-[-6rem] size-96 border border-lilac-soft/50" />
-      <div className="relative mx-auto max-w-[1400px] px-6 text-center md:px-10">
-        <Reveal>
-          <p className="eyebrow text-lilac">Agendamento</p>
-          <h2 className="mx-auto mt-8 max-w-[22ch] text-[2rem] font-medium leading-[1.12] tracking-tight md:text-[2.8rem]">Vamos cuidar dos detalhes do seu sorriso?</h2>
-          <p className="mx-auto mt-8 max-w-lg text-sm leading-relaxed text-muted-foreground">
-            Agende uma avaliação para entender quais tratamentos podem recuperar a saúde, a função e a harmonia do seu sorriso de forma personalizada.
-          </p>
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-6">
-            <a href="https://wa.me/5511917470620" target="_blank" rel="noreferrer" className={btn}>
-              Agendar minha avaliação
-              <ArrowRight className="arrow size-4" strokeWidth={1.4} />
-            </a>
-            <Link to="/" className="border-b border-border pb-1 text-[0.82rem] tracking-wide text-muted-foreground transition-colors duration-300 hover:border-lilac hover:text-lilac">Voltar ao início</Link>
-          </div>
-        </Reveal>
-      </div>
-    </section>
   );
 }

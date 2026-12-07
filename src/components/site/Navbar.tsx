@@ -2,11 +2,16 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+const WHATSAPP_URL = "https://wa.me/5511917470620";
+
 const links = [
   { label: "A clínica", href: "#clinica" },
   { label: "Serviços", href: "#tratamentos" },
-  { label: "Pacientes", href: "#depoimentos" },
-  { label: "Localização", href: "#contato" },
+  { label: "Como funciona", href: "#como-funciona" },
+  { label: "Equipe", href: "#equipe" },
+  { label: "Depoimentos", href: "#depoimentos" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Localização", href: "#localizacao" },
 ];
 
 export function Navbar() {
@@ -64,7 +69,9 @@ export function Navbar() {
             </a>
           ))}
           <a
-            href="#contato"
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noreferrer"
             className={cn(
               "rounded-lg border px-5 py-2.5 text-[0.8rem] tracking-[0.01em] transition-all duration-400",
               scrolled
@@ -112,7 +119,9 @@ export function Navbar() {
             </a>
           ))}
           <a
-            href="#contato"
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noreferrer"
             onClick={() => setOpen(false)}
             className="mt-8 rounded-lg border border-lilac/40 bg-lilac-wash px-6 py-4 text-center text-[0.85rem] text-accent-foreground"
           >
