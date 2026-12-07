@@ -37,7 +37,7 @@ export function Faq() {
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <div className="grid gap-10 md:grid-cols-12">
           <Reveal className="md:col-span-4">
-            <p className="eyebrow text-lilac">Dúvidas frequentes</p>
+            <p className="eyebrow text-gold">Dúvidas frequentes</p>
             <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.6rem]">
               Perguntas frequentes
             </h2>

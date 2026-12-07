@@ -24,7 +24,7 @@ export const Route = createFileRoute("/implante")({
 });
 
 const h2 = "mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]";
-const cell = "group bg-background p-8 transition-colors duration-500 hover:bg-lilac-wash md:p-10";
+const cell = "group bg-background p-8 transition-colors duration-500 hover:bg-gold-wash md:p-10";
 const btn = "arrow-move inline-flex items-center gap-3 rounded-lg bg-ink px-7 py-3.5 text-[0.8rem] tracking-[0.02em] text-background transition-opacity duration-400 hover:opacity-90";
 
 const signs = [
@@ -95,7 +95,7 @@ function HeroSection() {
     <section className="border-b border-border bg-offwhite">
       <div className="mx-auto grid max-w-[1400px] gap-14 px-6 pt-20 pb-24 md:grid-cols-12 md:items-center md:px-10 md:pt-24 md:pb-28">
         <div className="md:col-span-6">
-          <p className="eyebrow text-lilac">Implante Dental · NC Odontologia</p>
+          <p className="eyebrow text-gold">Implante Dental · NC Odontologia</p>
           <h1 className="mt-7 max-w-[22ch] text-[2rem] font-medium leading-[1.15] tracking-[-0.03em] text-ink sm:text-[2.4rem] md:text-[2.9rem]">
             Recupere a segurança de sorrir e mastigar com um Implante Dental.
           </h1>
@@ -122,7 +122,7 @@ function HeroSection() {
         <div className="md:col-span-6">
           <div className="relative overflow-hidden">
             <img src={heroImg} alt="Clínica NC Odontologia clara e acolhedora" width={1920} height={1280} className="aspect-[4/5] w-full object-cover" />
-            <div aria-hidden className="absolute inset-0 bg-lilac/5" />
+            <div aria-hidden className="absolute inset-0 bg-gold/5" />
           </div>
         </div>
       </div>
@@ -135,7 +135,7 @@ function Signs() {
     <SectionShell>
       <div className="grid gap-8 md:grid-cols-12 md:items-end">
         <Reveal className="md:col-span-6">
-          <p className="eyebrow text-lilac">Quando é indicado</p>
+          <p className="eyebrow text-gold">Quando é indicado</p>
           <h2 className={h2}>Sinais de que o implante pode ser para você</h2>
         </Reveal>
         <Reveal className="md:col-span-5 md:col-start-8" delay={80}>
@@ -161,14 +161,14 @@ function Steps() {
   return (
     <SectionShell className="bg-offwhite">
       <Reveal className="max-w-2xl">
-        <p className="eyebrow text-lilac">Como funciona</p>
+        <p className="eyebrow text-gold">Como funciona</p>
         <h2 className={h2}>O passo a passo do tratamento</h2>
         <p className="mt-6 text-sm leading-relaxed text-muted-foreground">Um processo cuidadoso, do planejamento ao acompanhamento pós-instalação.</p>
       </Reveal>
       <ol className="mt-16 border-t border-border">
         {steps.map(([title, text], i) => (
           <Reveal key={title} as="li" delay={i * 70} className="group grid items-baseline gap-4 border-b border-border py-8 md:grid-cols-12 md:py-10">
-            <span className="font-display text-[1.6rem] font-medium leading-none text-lilac-soft transition-colors duration-500 group-hover:text-lilac md:col-span-2">0{i + 1}</span>
+            <span className="font-display text-[1.6rem] font-medium leading-none text-gold-soft transition-colors duration-500 group-hover:text-gold md:col-span-2">0{i + 1}</span>
             <p className="text-[1.05rem] font-medium tracking-tight text-ink md:col-span-3">{title}</p>
             <p className="text-sm leading-relaxed text-muted-foreground md:col-span-7">{text}</p>
           </Reveal>
@@ -183,7 +183,7 @@ function Eligible() {
     <SectionShell>
       <div className="grid gap-8 md:grid-cols-12 md:items-end">
         <Reveal className="md:col-span-6">
-          <p className="eyebrow text-lilac">Quem pode fazer</p>
+          <p className="eyebrow text-gold">Quem pode fazer</p>
           <h2 className={h2}>Quem mais se beneficia do implante</h2>
         </Reveal>
         <Reveal className="md:col-span-5 md:col-start-8" delay={80}>
@@ -218,7 +218,7 @@ function Results() {
           />
         </Reveal>
         <Reveal className="md:col-span-5 md:col-start-8" delay={80}>
-          <p className="eyebrow text-lilac">Resultados Reais</p>
+          <p className="eyebrow text-gold">Resultados Reais</p>
           <h2 className={h2}>Sorrisos transformados</h2>
           <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
             Cada tratamento realizado na NC Odontologia é planejado de forma individual, respeitando as necessidades de cada paciente. Este caso demonstra nosso compromisso com tratamentos seguros, planejamento cuidadoso e resultados que devolvem saúde, função e qualidade de vida.
@@ -226,7 +226,7 @@ function Results() {
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
             Muitos pacientes chegam à NC Odontologia incomodados com a falta de um ou mais dentes, evitando sorrir ou mastigar com segurança. Com um implante bem planejado — e todo o cuidado da equipe — devolvemos função, naturalidade e autoestima.
           </p>
-          <p className="mt-4 border-l border-lilac pl-5 text-sm leading-relaxed text-ink">
+          <p className="mt-4 border-l border-gold pl-5 text-sm leading-relaxed text-ink">
             Essa é a transformação que buscamos para cada paciente: não a perfeição, mas a confiança de voltar a sorrir e se alimentar sem preocupação.
           </p>
           <a href="https://wa.me/5511917470620" target="_blank" rel="noreferrer" className={`${btn} mt-10`}>
@@ -244,7 +244,7 @@ function Faq() {
     <SectionShell>
       <div className="grid gap-10 md:grid-cols-12">
         <Reveal className="md:col-span-4">
-          <p className="eyebrow text-lilac">Perguntas frequentes</p>
+          <p className="eyebrow text-gold">Perguntas frequentes</p>
           <h2 className={h2}>Dúvidas frequentes sobre Implante Dental</h2>
         </Reveal>
         <Reveal className="md:col-span-7 md:col-start-6" delay={80}>
@@ -266,14 +266,14 @@ function Reviews() {
   return (
     <SectionShell className="bg-offwhite">
       <Reveal className="max-w-2xl">
-        <p className="eyebrow text-lilac">Pacientes felizes</p>
+        <p className="eyebrow text-gold">Pacientes felizes</p>
         <h2 className={h2}>O que dizem sobre nós</h2>
         <p className="mt-6 text-sm leading-relaxed text-muted-foreground">Resultados reais de quem confiou na NC Odontologia para cuidar do sorriso.</p>
       </Reveal>
       <div className="mt-16 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
         {reviews.map(([name, text], i) => (
           <Reveal key={name} delay={i * 70} className="bg-background p-8 md:p-10">
-            <div className="flex gap-1 text-lilac">
+            <div className="flex gap-1 text-gold">
               {Array.from({ length: 5 }).map((_, s) => (
                 <Star key={s} className="size-3.5 fill-current" strokeWidth={0} />
               ))}

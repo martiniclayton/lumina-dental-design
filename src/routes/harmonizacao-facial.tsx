@@ -255,7 +255,7 @@ function HeroSection() {
     <section className="border-b border-border bg-offwhite">
       <div className="mx-auto grid max-w-[1400px] gap-14 px-6 pt-20 pb-24 md:grid-cols-12 md:items-center md:px-10 md:pt-24 md:pb-28">
         <div className="md:col-span-6">
-          <p className="eyebrow text-lilac">Harmonização Facial · NC Odontologia</p>
+          <p className="eyebrow text-gold">Harmonização Facial · NC Odontologia</p>
           <h1 className="mt-7 max-w-[22ch] text-[2rem] font-medium leading-[1.15] tracking-[-0.03em] text-ink sm:text-[2.4rem] md:text-[2.9rem]">
             Sua beleza continua sendo sua. Apenas mais leve, equilibrada e natural.
           </h1>
@@ -294,7 +294,7 @@ function HeroSection() {
               height={1280}
               className="aspect-[4/5] w-full object-cover md:aspect-[4/5]"
             />
-            <div aria-hidden className="absolute inset-0 bg-lilac/5" />
+            <div aria-hidden className="absolute inset-0 bg-gold/5" />
           </div>
         </div>
       </div>
@@ -306,7 +306,7 @@ function Planning() {
   return (
     <SectionShell className="bg-offwhite">
       <Reveal className="max-w-2xl">
-        <p className="eyebrow text-lilac">Planejamento individual</p>
+        <p className="eyebrow text-gold">Planejamento individual</p>
         <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
           Nenhum procedimento sem avaliação individual
         </h2>
@@ -321,7 +321,7 @@ function Planning() {
           <Reveal
             key={s.n}
             delay={i * 80}
-            className="group bg-background p-8 transition-colors duration-500 hover:bg-lilac-wash md:p-10"
+            className="group bg-background p-8 transition-colors duration-500 hover:bg-gold-wash md:p-10"
           >
             <span className="eyebrow text-muted-foreground">{s.n}</span>
             <h3 className="mt-12 text-[1.15rem] font-medium tracking-tight">{s.title}</h3>
@@ -331,7 +331,7 @@ function Planning() {
       </div>
 
       <Reveal className="mt-12" delay={120}>
-        <p className="max-w-3xl border-l border-lilac pl-6 text-sm leading-relaxed text-muted-foreground">
+        <p className="max-w-3xl border-l border-gold pl-6 text-sm leading-relaxed text-muted-foreground">
           Por isso, na NC Odontologia, cada plano de harmonização é individual — nunca dois rostos
           recebem o mesmo tratamento.
         </p>
@@ -345,7 +345,7 @@ function Complaints() {
     <SectionShell>
       <div className="grid gap-8 md:grid-cols-12 md:items-end">
         <Reveal className="md:col-span-6">
-          <p className="eyebrow text-lilac">O que tratamos</p>
+          <p className="eyebrow text-gold">O que tratamos</p>
           <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
             O que podemos tratar?
           </h2>
@@ -363,7 +363,7 @@ function Complaints() {
           <Reveal
             key={c.name}
             delay={i * 60}
-            className="group bg-background p-8 transition-colors duration-500 hover:bg-lilac-wash md:p-10"
+            className="group bg-background p-8 transition-colors duration-500 hover:bg-gold-wash md:p-10"
           >
             <h3 className="text-[1.05rem] font-medium tracking-tight">{c.name}</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{c.text}</p>
@@ -380,7 +380,7 @@ function Solutions() {
     <SectionShell className="bg-offwhite">
       <div className="grid gap-8 md:grid-cols-12 md:items-end">
         <Reveal className="md:col-span-6">
-          <p className="eyebrow text-lilac">Nossas soluções</p>
+          <p className="eyebrow text-gold">Nossas soluções</p>
           <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
             Cada solução, pensada para o seu rosto
           </h2>
@@ -398,11 +398,11 @@ function Solutions() {
           <Reveal
             key={s.n}
             delay={i * 70}
-            className="group bg-background p-8 transition-colors duration-500 hover:bg-lilac-wash md:p-10"
+            className="group bg-background p-8 transition-colors duration-500 hover:bg-gold-wash md:p-10"
           >
             <div className="flex items-start justify-between gap-4">
               <span className="eyebrow text-muted-foreground">{s.n}</span>
-              <span className="eyebrow rounded-lg border border-lilac/30 px-3 py-1 text-[0.55rem] text-accent-foreground">
+              <span className="eyebrow rounded-lg border border-gold/30 px-3 py-1 text-[0.55rem] text-accent-foreground">
                 {s.tag}
               </span>
             </div>
@@ -431,7 +431,7 @@ function Journey() {
   return (
     <SectionShell>
       <Reveal className="max-w-2xl">
-        <p className="eyebrow text-lilac">Como funciona</p>
+        <p className="eyebrow text-gold">Como funciona</p>
         <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
           Uma jornada tranquila, do primeiro contato ao resultado
         </h2>
@@ -445,7 +445,7 @@ function Journey() {
             delay={i * 70}
             className="group grid items-baseline gap-4 border-b border-border py-8 md:grid-cols-12 md:py-10"
           >
-            <span className="font-display text-[1.6rem] font-medium leading-none text-lilac-soft transition-colors duration-500 group-hover:text-lilac md:col-span-2">
+            <span className="font-display text-[1.6rem] font-medium leading-none text-gold-soft transition-colors duration-500 group-hover:text-gold md:col-span-2">
               0{i + 1}
             </span>
             <div className="md:col-span-10">
@@ -466,7 +466,7 @@ function Results() {
     <SectionShell className="bg-offwhite">
       <div className="grid gap-10 md:grid-cols-12 md:items-center">
         <Reveal className="md:col-span-5">
-          <p className="eyebrow text-lilac">Naturalidade</p>
+          <p className="eyebrow text-gold">Naturalidade</p>
           <h2 className="mt-6 max-w-[22ch] text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
             Resultados que respeitam a sua identidade.
           </h2>
@@ -481,7 +481,7 @@ function Results() {
             todo o cuidado da equipe — devolvemos equilíbrio, leveza e autoestima, respeitando os
             seus traços.
           </p>
-          <blockquote className="mt-8 max-w-lg border-l border-lilac pl-6 text-sm leading-relaxed text-ink">
+          <blockquote className="mt-8 max-w-lg border-l border-gold pl-6 text-sm leading-relaxed text-ink">
             Essa é a transformação que buscamos para cada paciente: não outra pessoa, mas a sua
             melhor versão.
           </blockquote>
@@ -515,7 +515,7 @@ function Faq() {
     <SectionShell className="bg-offwhite">
       <div className="grid gap-10 md:grid-cols-12">
         <Reveal className="md:col-span-4">
-          <p className="eyebrow text-lilac">Dúvidas frequentes</p>
+          <p className="eyebrow text-gold">Dúvidas frequentes</p>
           <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
             Perguntas Frequentes
           </h2>
@@ -543,7 +543,7 @@ function Testimonials() {
   return (
     <SectionShell>
       <Reveal className="max-w-2xl">
-        <p className="eyebrow text-lilac">Depoimentos</p>
+        <p className="eyebrow text-gold">Depoimentos</p>
         <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
           Resultados reais, histórias reais
         </h2>
@@ -555,14 +555,14 @@ function Testimonials() {
             <figure className="h-full bg-background p-8 transition-colors duration-500 hover:bg-offwhite md:p-10">
               <div className="flex gap-1" aria-label="5 de 5">
                 {Array.from({ length: 5 }).map((_, s) => (
-                  <Star key={s} className="size-3.5 fill-lilac text-lilac" strokeWidth={0} />
+                  <Star key={s} className="size-3.5 fill-gold text-gold" strokeWidth={0} />
                 ))}
               </div>
               <blockquote className="mt-6 text-sm leading-relaxed text-muted-foreground">
                 “{t.text}”
               </blockquote>
               <figcaption className="mt-8 flex items-center gap-3">
-                <span className="flex size-9 items-center justify-center rounded-full bg-lilac-wash text-[0.65rem] tracking-[0.1em] text-accent-foreground">
+                <span className="flex size-9 items-center justify-center rounded-full bg-gold-wash text-[0.65rem] tracking-[0.1em] text-accent-foreground">
                   {t.initials}
                 </span>
                 <span className="text-sm text-ink">{t.name}</span>
@@ -590,7 +590,7 @@ function Professional() {
           />
         </Reveal>
         <Reveal className="md:col-span-6 md:col-start-7" delay={80}>
-          <p className="eyebrow text-lilac">Quem cuida de você</p>
+          <p className="eyebrow text-gold">Quem cuida de você</p>
           <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
             Conheça quem vai cuidar do seu tratamento
           </h2>
@@ -604,7 +604,7 @@ function Professional() {
           <ul className="mt-8 grid gap-3">
             {professionalBullets.map((b) => (
               <li key={b} className="flex items-center gap-3 text-sm text-ink">
-                <Check className="size-3.5 shrink-0 text-lilac" strokeWidth={1.6} />
+                <Check className="size-3.5 shrink-0 text-gold" strokeWidth={1.6} />
                 {b}
               </li>
             ))}

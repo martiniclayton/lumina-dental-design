@@ -8,7 +8,7 @@ export function Contact() {
     <section id="localizacao" className="bg-background py-28 md:py-36">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <Reveal className="max-w-2xl">
-          <p className="eyebrow text-lilac">Localização</p>
+          <p className="eyebrow text-gold">Localização</p>
           <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.6rem]">
             Estamos em Cidade Dutra, Zona Sul
           </h2>
@@ -36,7 +36,7 @@ export function Contact() {
                     href={WHATSAPP_URL}
                     target="_blank"
                     rel="noreferrer"
-                    className="transition-colors duration-300 hover:text-lilac"
+                    className="transition-colors duration-300 hover:text-gold"
                   >
                     (11) 9 1747-0620
                   </a>
@@ -47,7 +47,7 @@ export function Contact() {
                 <dd className="mt-2 text-[0.95rem] text-ink">
                   <a
                     href="mailto:ncodontologia99@gmail.com"
-                    className="transition-colors duration-300 hover:text-lilac"
+                    className="transition-colors duration-300 hover:text-gold"
                   >
                     ncodontologia99@gmail.com
                   </a>
@@ -66,24 +66,24 @@ export function Contact() {
             <div className="relative border border-border bg-offwhite">
               <div className="flex aspect-[16/10] items-center justify-center">
                 <div className="text-center">
-                  <MapPin className="mx-auto size-5 text-lilac" strokeWidth={1.2} />
+                  <MapPin className="mx-auto size-5 text-gold" strokeWidth={1.2} />
                   <p className="mt-4 font-display text-lg font-medium tracking-tight text-ink">
                     Cidade Dutra — São Paulo
                   </p>
                   <p className="eyebrow mt-2 text-muted-foreground">Próximo ao Terminal Grajaú</p>
                 </div>
               </div>
-              <div aria-hidden className="pointer-events-none absolute inset-6 border border-lilac-soft/50" />
+              <div aria-hidden className="pointer-events-none absolute inset-6 border border-gold-soft/50" />
             </div>
 
             <a
               href="https://maps.google.com/?q=Rua+Rubem+Souto+de+Araújo,+40+-+Cidade+Dutra,+São+Paulo"
               target="_blank"
               rel="noopener noreferrer"
-              className="arrow-move mt-8 inline-flex items-center gap-3 border-b border-lilac/60 pb-2 text-[0.78rem] tracking-wide text-ink"
+              className="arrow-move mt-8 inline-flex items-center gap-3 border-b border-gold/60 pb-2 text-[0.78rem] tracking-wide text-ink"
             >
               Como chegar
-              <ArrowRight className="arrow size-4 text-lilac" strokeWidth={1.2} />
+              <ArrowRight className="arrow size-4 text-gold" strokeWidth={1.2} />
             </a>
           </Reveal>
         </div>

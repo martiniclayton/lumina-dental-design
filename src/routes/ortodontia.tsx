@@ -229,7 +229,7 @@ function HeroSection() {
     <section className="border-b border-border bg-offwhite">
       <div className="mx-auto grid max-w-[1400px] gap-14 px-6 pt-20 pb-24 md:grid-cols-12 md:items-center md:px-10 md:pt-24 md:pb-28">
         <div className="md:col-span-6">
-          <p className="eyebrow text-lilac">Ortodontia · NC Odontologia</p>
+          <p className="eyebrow text-gold">Ortodontia · NC Odontologia</p>
           <h1 className="mt-7 max-w-[22ch] text-[2rem] font-medium leading-[1.15] tracking-[-0.03em] text-ink sm:text-[2.4rem] md:text-[2.9rem]">
             Muito além de dentes alinhados. Um sorriso saudável para toda a vida.
           </h1>
@@ -271,7 +271,7 @@ function HeroSection() {
               height={1920}
               className="aspect-[4/5] w-full object-cover"
             />
-            <div aria-hidden className="absolute inset-0 bg-lilac/5" />
+            <div aria-hidden className="absolute inset-0 bg-gold/5" />
           </div>
         </div>
       </div>
@@ -284,7 +284,7 @@ function Problems() {
     <SectionShell>
       <div className="grid gap-8 md:grid-cols-12 md:items-end">
         <Reveal className="md:col-span-6">
-          <p className="eyebrow text-lilac">Por que tratar o seu sorriso</p>
+          <p className="eyebrow text-gold">Por que tratar o seu sorriso</p>
           <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
             Dentes desalinhados afetam a sua saúde, não só a estética
           </h2>
@@ -302,7 +302,7 @@ function Problems() {
           <Reveal
             key={p.n}
             delay={i * 70}
-            className="group bg-background p-8 transition-colors duration-500 hover:bg-lilac-wash md:p-10"
+            className="group bg-background p-8 transition-colors duration-500 hover:bg-gold-wash md:p-10"
           >
             <span className="eyebrow text-muted-foreground">{p.n}</span>
             <h3 className="mt-14 text-[1.15rem] font-medium leading-snug tracking-tight">
@@ -314,7 +314,7 @@ function Problems() {
       </div>
 
       <Reveal className="mt-12" delay={120}>
-        <p className="max-w-3xl border-l border-lilac pl-6 text-sm leading-relaxed text-muted-foreground">
+        <p className="max-w-3xl border-l border-gold pl-6 text-sm leading-relaxed text-muted-foreground">
           Cuidar do alinhamento não é sobre estética. É sobre saúde bucal — e sobre viver sem se
           preocupar com o próprio sorriso.
         </p>
@@ -327,7 +327,7 @@ function Planning() {
   return (
     <SectionShell className="bg-offwhite">
       <Reveal className="max-w-2xl">
-        <p className="eyebrow text-lilac">Planejamento</p>
+        <p className="eyebrow text-gold">Planejamento</p>
         <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
           O tratamento começa antes do aparelho
         </h2>
@@ -342,7 +342,7 @@ function Planning() {
           <Reveal
             key={s.n}
             delay={i * 80}
-            className="group bg-background p-8 transition-colors duration-500 hover:bg-lilac-wash md:p-10"
+            className="group bg-background p-8 transition-colors duration-500 hover:bg-gold-wash md:p-10"
           >
             <span className="eyebrow text-muted-foreground">{s.n}</span>
             <h3 className="mt-12 text-[1.15rem] font-medium tracking-tight">{s.title}</h3>
@@ -352,7 +352,7 @@ function Planning() {
       </div>
 
       <Reveal className="mt-12" delay={120}>
-        <p className="max-w-3xl border-l border-lilac pl-6 text-sm leading-relaxed text-muted-foreground">
+        <p className="max-w-3xl border-l border-gold pl-6 text-sm leading-relaxed text-muted-foreground">
           Por isso, na NC Odontologia, nossos ortodontistas planejam cada tratamento de forma
           individual — nunca dois sorrisos são tratados do mesmo jeito.
         </p>
@@ -366,7 +366,7 @@ function Appliances() {
     <SectionShell>
       <div className="grid gap-8 md:grid-cols-12 md:items-end">
         <Reveal className="md:col-span-6">
-          <p className="eyebrow text-lilac">Tipos de aparelho</p>
+          <p className="eyebrow text-gold">Tipos de aparelho</p>
           <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
             Qual aparelho faz sentido para você?
           </h2>
@@ -384,11 +384,11 @@ function Appliances() {
           <Reveal
             key={a.n}
             delay={i * 70}
-            className="group bg-background p-8 transition-colors duration-500 hover:bg-lilac-wash md:p-10"
+            className="group bg-background p-8 transition-colors duration-500 hover:bg-gold-wash md:p-10"
           >
             <div className="flex items-start justify-between gap-4">
               <span className="eyebrow text-muted-foreground">{a.n}</span>
-              <span className="eyebrow rounded-lg border border-lilac/30 px-3 py-1 text-[0.55rem] text-accent-foreground">
+              <span className="eyebrow rounded-lg border border-gold/30 px-3 py-1 text-[0.55rem] text-accent-foreground">
                 {a.tag}
               </span>
             </div>
@@ -401,7 +401,7 @@ function Appliances() {
       </div>
 
       <Reveal className="mt-12" delay={120}>
-        <p className="max-w-3xl border-l border-lilac pl-6 text-sm leading-relaxed text-muted-foreground">
+        <p className="max-w-3xl border-l border-gold pl-6 text-sm leading-relaxed text-muted-foreground">
           Na avaliação, você entende com clareza qual aparelho ortodôntico faz mais sentido para o
           seu sorriso — com total transparência sobre prazos e valores.
         </p>
@@ -414,7 +414,7 @@ function Journey() {
   return (
     <SectionShell className="bg-offwhite">
       <Reveal className="max-w-2xl">
-        <p className="eyebrow text-lilac">Como funciona</p>
+        <p className="eyebrow text-gold">Como funciona</p>
         <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
           Simples assim: do primeiro contato ao sorriso novo
         </h2>
@@ -428,7 +428,7 @@ function Journey() {
             delay={i * 70}
             className="group grid items-baseline gap-4 border-b border-border py-8 md:grid-cols-12 md:py-10"
           >
-            <span className="font-display text-[1.6rem] font-medium leading-none text-lilac-soft transition-colors duration-500 group-hover:text-lilac md:col-span-2">
+            <span className="font-display text-[1.6rem] font-medium leading-none text-gold-soft transition-colors duration-500 group-hover:text-gold md:col-span-2">
               0{i + 1}
             </span>
             <div className="md:col-span-10">
@@ -449,7 +449,7 @@ function Results() {
     <SectionShell>
       <div className="grid gap-10 md:grid-cols-12 md:items-center">
         <Reveal className="md:col-span-5">
-          <p className="eyebrow text-lilac">Resultados Reais</p>
+          <p className="eyebrow text-gold">Resultados Reais</p>
           <h2 className="mt-6 max-w-[22ch] text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
             A transformação da Raquel
           </h2>
@@ -458,7 +458,7 @@ function Results() {
             tratamento ortodôntico bem planejado — e muita paciência dos dois lados — hoje ela sorri
             sem pensar duas vezes.
           </p>
-          <blockquote className="mt-8 max-w-lg border-l border-lilac pl-6 text-sm leading-relaxed text-ink">
+          <blockquote className="mt-8 max-w-lg border-l border-gold pl-6 text-sm leading-relaxed text-ink">
             Essa é a transformação que buscamos para cada paciente: não a perfeição, mas a confiança
             de se olhar no espelho e gostar do que vê.
           </blockquote>
@@ -492,7 +492,7 @@ function Faq() {
     <SectionShell className="bg-offwhite">
       <div className="grid gap-10 md:grid-cols-12">
         <Reveal className="md:col-span-4">
-          <p className="eyebrow text-lilac">Dúvidas frequentes</p>
+          <p className="eyebrow text-gold">Dúvidas frequentes</p>
           <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
             Perguntas Frequentes
           </h2>
@@ -520,7 +520,7 @@ function Reviews() {
   return (
     <SectionShell>
       <Reveal className="max-w-2xl">
-        <p className="eyebrow text-lilac">Depoimentos</p>
+        <p className="eyebrow text-gold">Depoimentos</p>
         <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.5rem]">
           Resultados reais, histórias reais
         </h2>
@@ -532,14 +532,14 @@ function Reviews() {
             <figure className="h-full bg-background p-8 transition-colors duration-500 hover:bg-offwhite md:p-10">
               <div className="flex gap-1" aria-label="5 de 5">
                 {Array.from({ length: 5 }).map((_, s) => (
-                  <Star key={s} className="size-3.5 fill-lilac text-lilac" strokeWidth={0} />
+                  <Star key={s} className="size-3.5 fill-gold text-gold" strokeWidth={0} />
                 ))}
               </div>
               <blockquote className="mt-6 text-sm leading-relaxed text-muted-foreground">
                 “{t.text}”
               </blockquote>
               <figcaption className="mt-8 flex items-center gap-3">
-                <span className="flex size-9 items-center justify-center rounded-full bg-lilac-wash text-[0.65rem] tracking-[0.1em] text-accent-foreground">
+                <span className="flex size-9 items-center justify-center rounded-full bg-gold-wash text-[0.65rem] tracking-[0.1em] text-accent-foreground">
                   {t.initials}
                 </span>
                 <span>

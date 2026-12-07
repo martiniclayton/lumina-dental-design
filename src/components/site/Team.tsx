@@ -23,7 +23,7 @@ export function Team() {
     <section id="equipe" className="bg-background py-28 md:py-36">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <Reveal className="max-w-2xl">
-          <p className="eyebrow text-lilac">Profissionais</p>
+          <p className="eyebrow text-gold">Profissionais</p>
           <h2 className="mt-6 text-[1.9rem] font-medium leading-[1.15] tracking-tight md:text-[2.6rem]">
             Profissionais dedicados ao seu sorriso
           </h2>
@@ -49,7 +49,7 @@ export function Team() {
                   className="aspect-[4/5] w-full object-cover grayscale-[15%] transition-all duration-[1200ms] ease-out group-hover:grayscale-0 group-hover:scale-[1.02]"
                 />
               </div>
-              <p className="mt-8 eyebrow text-lilac">{m.role}</p>
+              <p className="mt-8 eyebrow text-gold">{m.role}</p>
               <h3 className="mt-3 text-xl font-medium tracking-tight">{m.name}</h3>
               <a
                 href={WHATSAPP_URL}
@@ -58,7 +58,7 @@ export function Team() {
                 className="arrow-move mt-8 inline-flex items-center gap-2 text-[0.78rem] tracking-wide text-ink"
               >
                 Agendar consulta
-                <ArrowRight className="arrow size-3.5 text-lilac" strokeWidth={1.2} />
+                <ArrowRight className="arrow size-3.5 text-gold" strokeWidth={1.2} />
               </a>
             </Reveal>
           ))}

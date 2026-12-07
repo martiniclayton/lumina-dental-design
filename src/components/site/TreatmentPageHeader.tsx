@@ -15,7 +15,7 @@ export function TreatmentPageHeader() {
           <span className="font-display text-[1.35rem] font-medium leading-none tracking-[-0.01em]">
             NC
           </span>
-          <span className="eyebrow hidden text-[0.55rem] text-lilac sm:block">Odontologia</span>
+          <span className="eyebrow hidden text-[0.55rem] text-gold sm:block">Odontologia</span>
         </Link>
 
         <nav className="hidden items-center gap-9 lg:flex">
@@ -23,7 +23,7 @@ export function TreatmentPageHeader() {
             <a
               key={n.href}
               href={n.href}
-              className="text-[0.82rem] tracking-[0.01em] text-muted-foreground transition-colors duration-300 hover:text-lilac"
+              className="text-[0.82rem] tracking-[0.01em] text-muted-foreground transition-colors duration-300 hover:text-gold"
             >
               {n.label}
             </a>
@@ -32,7 +32,7 @@ export function TreatmentPageHeader() {
 
         <a
           href="#agendar"
-          className="rounded-lg border border-lilac/40 bg-lilac-wash px-5 py-2.5 text-[0.8rem] tracking-[0.01em] text-accent-foreground transition-all duration-400 hover:bg-lilac hover:text-primary-foreground"
+          className="rounded-lg border border-gold/40 bg-gold-wash px-5 py-2.5 text-[0.8rem] tracking-[0.01em] text-accent-foreground transition-all duration-400 hover:bg-gold-deep hover:text-primary-foreground"
         >
           Agendar consulta
         </a>

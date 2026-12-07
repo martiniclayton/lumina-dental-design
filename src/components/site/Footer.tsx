@@ -23,13 +23,13 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3 md:col-start-7">
-            <p className="eyebrow text-lilac">Navegação</p>
+            <p className="eyebrow text-gold">Navegação</p>
             <ul className="mt-6 space-y-3">
               {nav.map((n) => (
                 <li key={n.href}>
                   <a
                     href={n.href}
-                    className="text-sm text-muted-foreground transition-colors duration-300 hover:text-lilac"
+                    className="text-sm text-muted-foreground transition-colors duration-300 hover:text-gold"
                   >
                     {n.label}
                   </a>
@@ -39,7 +39,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <p className="eyebrow text-lilac">Contato</p>
+            <p className="eyebrow text-gold">Contato</p>
             <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
               <li>(11) 9 1747-0620</li>
               <li>ncodontologia99@gmail.com</li>

@@ -131,7 +131,7 @@ export function BeforeAfter({
       </div>
       {caseLabel || caption ? (
         <div className={labelsClassName}>
-          {caseLabel ? <p className="eyebrow mt-6 text-lilac">{caseLabel}</p> : null}
+          {caseLabel ? <p className="eyebrow mt-6 text-gold">{caseLabel}</p> : null}
           {caption ? (
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{caption}</p>
           ) : null}

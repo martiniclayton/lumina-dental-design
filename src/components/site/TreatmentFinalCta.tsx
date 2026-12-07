@@ -15,18 +15,18 @@ export function TreatmentFinalCta({
   extra?: ReactNode;
 }) {
   return (
-    <section id="agendar" className="relative overflow-hidden bg-lilac-wash py-28 md:py-36">
+    <section id="agendar" className="relative overflow-hidden bg-gold-wash py-28 md:py-36">
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-24 -left-16 size-72 border border-lilac-soft/60"
+        className="pointer-events-none absolute -top-24 -left-16 size-72 border border-gold-soft/60"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-20 bottom-[-6rem] size-96 border border-lilac-soft/50"
+        className="pointer-events-none absolute -right-20 bottom-[-6rem] size-96 border border-gold-soft/50"
       />
       <div className="relative mx-auto max-w-[1400px] px-6 text-center md:px-10">
         <Reveal>
-          <p className="eyebrow text-lilac">Agendamento</p>
+          <p className="eyebrow text-gold">Agendamento</p>
           <h2 className="mx-auto mt-8 max-w-[22ch] text-[2rem] font-medium leading-[1.12] tracking-tight md:text-[2.8rem]">
             {title}
           </h2>
@@ -45,7 +45,7 @@ export function TreatmentFinalCta({
             </a>
             <Link
               to="/"
-              className="border-b border-border pb-1 text-[0.82rem] tracking-wide text-muted-foreground transition-colors duration-300 hover:border-lilac hover:text-lilac"
+              className="border-b border-border pb-1 text-[0.82rem] tracking-wide text-muted-foreground transition-colors duration-300 hover:border-gold hover:text-gold"
             >
               Voltar ao início
             </Link>

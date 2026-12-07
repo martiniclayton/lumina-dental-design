@@ -7,7 +7,7 @@ import ortodontiaImg from "@/assets/ortodontia-hero.jpg";
 // a clínica não tem vídeo próprio adequado para estes painéis, então o
 // layout é o mesmo, com fotos já usadas no site.
 const PANEL_CTA =
-  "inline-flex min-h-[52px] items-center justify-center rounded-lg border border-background/60 bg-ink/25 px-6 py-4 text-center text-[0.8rem] font-medium leading-snug text-background backdrop-blur-md transition-colors duration-300 hover:border-lilac hover:bg-lilac hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-background";
+  "inline-flex min-h-[52px] items-center justify-center rounded-lg border border-background/60 bg-ink/25 px-6 py-4 text-center text-[0.8rem] font-medium leading-snug text-background backdrop-blur-md transition-colors duration-300 hover:border-gold-soft hover:bg-gold-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-background";
 
 export function TreatmentPanels() {
   return (

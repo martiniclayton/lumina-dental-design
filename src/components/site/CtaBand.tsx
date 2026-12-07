@@ -33,23 +33,23 @@ export function CtaBand() {
   };
 
   return (
-    <section id="agendamento" className="relative overflow-hidden bg-lilac-wash py-28 md:py-36">
+    <section id="agendamento" className="relative overflow-hidden bg-gold-wash py-28 md:py-36">
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-24 -left-16 size-72 border border-lilac-soft/60"
+        className="pointer-events-none absolute -top-24 -left-16 size-72 border border-gold-soft/60"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-20 bottom-[-6rem] size-96 border border-lilac-soft/50"
+        className="pointer-events-none absolute -right-20 bottom-[-6rem] size-96 border border-gold-soft/50"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute top-1/2 left-1/2 hidden h-px w-[70%] -translate-x-1/2 bg-lilac-soft/60 md:block"
+        className="pointer-events-none absolute top-1/2 left-1/2 hidden h-px w-[70%] -translate-x-1/2 bg-gold-soft/60 md:block"
       />
 
       <div className="relative mx-auto max-w-[1400px] px-6 text-center md:px-10">
         <Reveal>
-          <p className="eyebrow text-lilac">Agendamento</p>
+          <p className="eyebrow text-gold">Agendamento</p>
           <h2 className="mx-auto mt-8 max-w-[24ch] text-[2rem] font-medium leading-[1.12] tracking-tight md:text-[2.9rem]">
             Vamos conversar sobre o seu sorriso?
           </h2>
@@ -95,7 +95,7 @@ export function CtaBand() {
                   type="text"
                   value={nome}
                   onChange={(e) => setNome(e.target.value)}
-                  className="mt-3 w-full border-b border-input bg-transparent px-1 py-4 text-[0.95rem] text-ink outline-none transition-colors duration-300 focus:border-lilac"
+                  className="mt-3 w-full border-b border-input bg-transparent px-1 py-4 text-[0.95rem] text-ink outline-none transition-colors duration-300 focus:border-gold"
                 />
               </div>
               <div>
@@ -109,7 +109,7 @@ export function CtaBand() {
                   type="tel"
                   value={telefone}
                   onChange={(e) => setTelefone(e.target.value)}
-                  className="mt-3 w-full border-b border-input bg-transparent px-1 py-4 text-[0.95rem] text-ink outline-none transition-colors duration-300 focus:border-lilac"
+                  className="mt-3 w-full border-b border-input bg-transparent px-1 py-4 text-[0.95rem] text-ink outline-none transition-colors duration-300 focus:border-gold"
                 />
               </div>
               <div>
@@ -122,13 +122,13 @@ export function CtaBand() {
                   rows={4}
                   value={mensagem}
                   onChange={(e) => setMensagem(e.target.value)}
-                  className="mt-3 w-full resize-none border-b border-input bg-transparent px-1 py-4 text-[0.95rem] text-ink outline-none transition-colors duration-300 focus:border-lilac"
+                  className="mt-3 w-full resize-none border-b border-input bg-transparent px-1 py-4 text-[0.95rem] text-ink outline-none transition-colors duration-300 focus:border-gold"
                 />
               </div>
             </div>
             <button
               type="submit"
-              className="arrow-move mt-10 inline-flex w-full items-center justify-center gap-3 rounded-lg border border-lilac/40 bg-lilac-wash px-8 py-3.5 text-[0.85rem] tracking-[0.01em] text-accent-foreground transition-colors duration-400 hover:bg-lilac hover:text-primary-foreground sm:w-auto"
+              className="arrow-move mt-10 inline-flex w-full items-center justify-center gap-3 rounded-lg border border-gold/40 bg-gold-wash px-8 py-3.5 text-[0.85rem] tracking-[0.01em] text-accent-foreground transition-colors duration-400 hover:bg-gold-deep hover:text-primary-foreground sm:w-auto"
             >
               Enviar pelo WhatsApp
               <ArrowRight className="arrow size-4" strokeWidth={1.2} />
