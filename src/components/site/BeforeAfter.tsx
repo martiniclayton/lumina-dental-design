@@ -10,6 +10,7 @@ export function BeforeAfter({
   caption,
   aspectClass = "aspect-[16/10]",
   labelsClassName = "",
+  overlayLabels = false,
 }: {
   image: string;
   alt: string;
@@ -17,6 +18,7 @@ export function BeforeAfter({
   caption?: string;
   aspectClass?: string;
   labelsClassName?: string;
+  overlayLabels?: boolean;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState(50);
@@ -128,8 +130,22 @@ export function BeforeAfter({
             <ChevronsLeftRight className="size-5" strokeWidth={1.4} />
           </span>
         </div>
+        {overlayLabels && (caseLabel || caption) ? (
+          <div className="pointer-events-none absolute right-4 bottom-4 left-4 z-[3] flex flex-col items-start gap-2">
+            {caseLabel ? (
+              <span className="eyebrow rounded-full bg-ink/60 px-3 py-1.5 text-background backdrop-blur-sm">
+                {caseLabel}
+              </span>
+            ) : null}
+            {caption ? (
+              <span className="max-w-[56ch] rounded-lg bg-ink/60 px-3 py-2 text-xs leading-relaxed text-background/90 backdrop-blur-sm">
+                {caption}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
       </div>
-      {caseLabel || caption ? (
+      {!overlayLabels && (caseLabel || caption) ? (
         <div className={labelsClassName}>
           {caseLabel ? <p className="eyebrow mt-6 text-gold">{caseLabel}</p> : null}
           {caption ? (
